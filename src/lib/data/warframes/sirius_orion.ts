@@ -1,4 +1,4 @@
-import type { AcquisitionPage, Cost, PageSection } from './types';
+import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const emerald = (quantity: number): Cost => {
   return {

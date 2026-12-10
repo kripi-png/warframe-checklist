@@ -17,20 +17,20 @@ import {
   vorunaItems,
 } from '$lib/data/items';
 import { createWarframeStore } from './createWarframeStore';
-import { citrinePage } from '$lib/data/citrine';
-import { folliePage } from '$lib/data/follie';
-import { jadePage } from '$lib/data/jade';
-import { koumeiPage } from '$lib/data/koumei';
-import { narinPage } from '$lib/data/narin';
-import { nokkoPage } from '$lib/data/nokko';
-import { oraxiaPage } from '$lib/data/oraxia';
-import { orionSiriusPage } from '$lib/data/sirius_orion';
-import { templePage } from '$lib/data/temple';
-import { vorunaPage } from '$lib/data/voruna';
-import { kullervoPage } from '$lib/data/kullervo';
-import { urielPage } from '$lib/data/uriel';
-import { dantePage } from '$lib/data/dante';
-import { dagathPage } from '$lib/data/dagath';
+import { citrinePage } from '$lib/data/warframes/citrine';
+import { folliePage } from '$lib/data/warframes/follie';
+import { jadePage } from '$lib/data/warframes/jade';
+import { koumeiPage } from '$lib/data/warframes/koumei';
+import { narinPage } from '$lib/data/warframes/narin';
+import { nokkoPage } from '$lib/data/warframes/nokko';
+import { oraxiaPage } from '$lib/data/warframes/oraxia';
+import { orionSiriusPage } from '$lib/data/warframes/sirius_orion';
+import { templePage } from '$lib/data/warframes/temple';
+import { vorunaPage } from '$lib/data/warframes/voruna';
+import { kullervoPage } from '$lib/data/warframes/kullervo';
+import { urielPage } from '$lib/data/warframes/uriel';
+import { dantePage } from '$lib/data/warframes/dante';
+import { dagathPage } from '$lib/data/warframes/dagath';
 import { incaronAdapterPage } from '$lib/data/incarnon_adapters';
 import { praghasaPage } from '$lib/data/taubound_praghasa';
 

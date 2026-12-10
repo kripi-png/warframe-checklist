@@ -1,4 +1,4 @@
-import type { AcquisitionPage, Cost, PageSection, SectionItem } from "./types"
+import type { AcquisitionPage, Cost, PageSection, SectionItem } from "../types"
 
 const entropicKuva = (quantity: number): Cost[] => [
   {
