@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import * as STORES from '$lib/stores/WarframeStores';
+import {WarframeStores} from '$lib/stores/WarframeStores';
 import { CURRENT_VERSION } from '$lib/migrations';
 import { itemName } from '$lib/utils';
 
 describe('warframe stores', () => {
   it('initiates', () => {
-    for (const store of Object.values(STORES)) {
+    for (const store of Object.values(WarframeStores)) {
 
       expect(store.version).toEqual(CURRENT_VERSION);
       store.balance
@@ -13,11 +13,11 @@ describe('warframe stores', () => {
         .forEach((x) => expect(x).toBeTypeOf('number'));
     }
     // each store should be persisted in localStorage
-    expect(localStorage).toHaveLength(Object.values(STORES).length);
+    expect(localStorage).toHaveLength(Object.values(WarframeStores).length);
   });
 
   it('has translations', () => {
-    for (const store of Object.values(STORES)) {
+    for (const store of Object.values(WarframeStores)) {
       store.balance.forEach((cost) =>
         expect(itemName(cost.resourceId)).not.toEqual(cost.resourceId),
       );
