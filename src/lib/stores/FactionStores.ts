@@ -1,5 +1,5 @@
 import { factionTau1Items, factionTau2Items } from '$lib/data/items';
-import { createWarframeStore } from './createWarframeStore';
+import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 import { tau1Page } from '$lib/data/factions/fornax_alliance';
 import { tau2Page } from '$lib/data/factions/cleaving_glaive';
 
@@ -27,3 +27,8 @@ export const cleavingGlaiveStore = createWarframeStore(
     { resourceId: 'coleoptera', quantity: 0 },
   ],
 );
+
+export const FactionStores: Record<string, WarframeStore> = {
+  fornax_alliance: fornaxAllianceStore,
+  cleaving_glaive: cleavingGlaiveStore,
+};

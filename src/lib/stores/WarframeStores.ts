@@ -16,7 +16,7 @@ import {
   urielItems,
   vorunaItems,
 } from '$lib/data/items';
-import { createWarframeStore } from './createWarframeStore';
+import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 import { citrinePage } from '$lib/data/warframes/citrine';
 import { folliePage } from '$lib/data/warframes/follie';
 import { jadePage } from '$lib/data/warframes/jade';
@@ -152,3 +152,22 @@ export const incarnonAdapterStore = createWarframeStore(
     { resourceId: 'lamentus', quantity: 0 },
   ],
 );
+
+export const WarframeStores: Record<string, WarframeStore> = {
+  follie: follieStore,
+  citrine: citrineStore,
+  nokko: nokkoStore,
+  koumei: koumeiStore,
+  narin: narinStore,
+  'sirius-orion': orionSiriusStore,
+  voruna: vorunaStore,
+  temple: templeStore,
+  oraxia: oraxiaStore,
+  jade: jadeStore,
+  kullervo: kullervoStore,
+  uriel: urielStore,
+  dante: danteStore,
+  dagath: dagathStore,
+  'incarnon-adapters': incarnonAdapterStore,
+  praghasa: praghasaStore,
+}
