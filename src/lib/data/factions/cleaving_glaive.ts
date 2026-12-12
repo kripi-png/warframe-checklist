@@ -11,7 +11,7 @@ const bug = (resourceId: BugId, quantity: number): Cost => ({
 });
 
 const ranksSection: PageSection = {
-  id: 'ranks',
+  id: 'tau2Ranks',
   name: 'Ranks',
   items: [
     // rank 1
@@ -95,8 +95,8 @@ const neresshSection: PageSection = {
 };
 
 const catulastSection: PageSection = {
-  id: 'helamek',
-  name: 'Helamek',
+  id: 'catulast',
+  name: 'Catulast',
   items: [
     { itemId: 'arcane-excision', cost: [standing(7_500)] },
     { itemId: 'arcane-glacier', cost: [standing(7_500)] },
