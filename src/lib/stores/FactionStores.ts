@@ -11,6 +11,13 @@ export const fornaxAllianceStore = createWarframeStore(
     { resourceId: 'standing', quantity: 0 },
     { resourceId: 'chips', quantity: 0 },
   ],
+  [
+    { resourceId: 'fornax-alliance-ace-card', quantity: 0, standing: 3000 },
+    { resourceId: 'fornax-alliance-king-card', quantity: 0, standing: 2000 },
+    { resourceId: 'fornax-alliance-queen-card', quantity: 0, standing: 1500 },
+    { resourceId: 'fornax-alliance-jack-card', quantity: 0, standing: 1000 },
+    { resourceId: 'fornax-alliance-joker-card', quantity: 0, standing: 500 },
+  ],
 );
 
 export const cleavingGlaiveStore = createWarframeStore(
