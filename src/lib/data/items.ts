@@ -1184,3 +1184,55 @@ export const factionTau1Items: Item[] = [
   { id: 'vondar-receiver-blueprint', type: 'weapon-part' },
   { id: 'vondar-stock-blueprint', type: 'weapon-part' },
 ];
+
+export const factionTau2Items: Item[] = [
+  { id: 'ancient-foe', type: 'other' }, // rank 1
+  { id: 'distrusted', type: 'other' }, // rank 2
+  { id: 'tolerated', type: 'other' }, // rank 3
+  { id: 'sump-killer', type: 'other' }, // rank 4
+  { id: 'glaive-friend', type: 'other' }, // rank 5
+
+  // chief neressh
+  { id: 'sump-kaithe-skin', type: 'cosmetic' },
+  { id: 'dazannah-chamfron', type: 'cosmetic' },
+  { id: 'dazannah-saddle', type: 'cosmetic' },
+  { id: 'sump-signa', type: 'cosmetic' },
+  { id: 'kigah-signa', type: 'cosmetic' },
+  { id: 'cleaving-glaive-two-tails-syandana', type: 'cosmetic' },
+  { id: 'sump-warbanner-syandana', type: 'cosmetic' },
+  { id: 'cleaving-glaive-square-syandana', type: 'cosmetic' },
+  { id: 'catulast-operator-sylket', type: 'cosmetic' },
+  { id: 'sump-shawl-syandana', type: 'cosmetic' },
+  { id: 'dazannah-hammer-skin', type: 'cosmetic' },
+  { id: 'dazannah-bow-skin', type: 'cosmetic' },
+  { id: 'dazannah-archgun-skin', type: 'cosmetic' },
+  { id: 'dazannah-lever-rifle-skin', type: 'cosmetic' },
+  { id: 'dazannah-nikana-skin', type: 'cosmetic' },
+  { id: 'dazannah-staff-skin', type: 'cosmetic' },
+  { id: 'dazannah-glaive-skin', type: 'cosmetic' },
+  { id: 'dazannah-kunai-skin', type: 'cosmetic' },
+  { id: 'sclera-tint-eyedrops', type: 'cosmetic' },
+  { id: 'wartorn-perita-scene', type: 'other' },
+  { id: 'keepers-of-the-old-ways-scene', type: 'other' },
+  { id: 'thumper-graveyard-scene', type: 'other' },
+  { id: 'oasis-of-hope-scene', type: 'other' },
+  { id: 'skaut-prime-skin', type: 'cosmetic' },
+  { id: 'verdant-ephemera', type: 'cosmetic' },
+  { id: 'adis-floof-bloom', type: 'other' },
+  { id: 'excalibur-mural', type: 'other' },
+  { id: 'uriel-mural', type: 'other' },
+  { id: 'sump-kigah-stencil', type: 'other' },
+  { id: 'cleaving-glaive-scrawl-stencil', type: 'other' },
+  { id: 'sump-war-scrawl-stencil', type: 'other' },
+  { id: 'cleaving-glaive-the-old-ways-stencil', type: 'other' },
+  { id: 'sump-raid-stencil', type: 'other' },
+  { id: 'cleaving-glaive-blazon-stencil', type: 'other' },
+  { id: 'sump-pauldrons', type: 'cosmetic' },
+
+  // catulast
+  { id: 'arcane-excision', type: 'arcane', amountNeeded: 21 },
+  { id: 'arcane-glacier', type: 'arcane', amountNeeded: 21 },
+  { id: 'arcane-rapport', type: 'arcane', amountNeeded: 21 },
+  { id: 'primary-darkshot', type: 'arcane', amountNeeded: 21 },
+  { id: 'entomologist-honoria', type: 'other' },
+];

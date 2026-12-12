@@ -1,4 +1,3 @@
-/* Template file to be cloned */
 import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const standing = (quantity: number): Cost => ({

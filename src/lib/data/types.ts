@@ -56,3 +56,12 @@ export interface HistoryEntry {
   duration: number; // seconds
   rewards: Cost[];
 }
+
+// cleaving glaive bugs
+export type BugId =
+  | 'vespidae'
+  | 'mantodea'
+  | 'apexis'
+  | 'blattodea'
+  | 'coprophage'
+  | 'coleoptera';

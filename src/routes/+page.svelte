@@ -49,7 +49,9 @@ const warframeLinks = [
   <br/>
   <div class="text-2xl">Factions</div>
   <div>
-    <a class="text-xl" href="/wf/fornax_alliance">Fornax Alliance</a>&nbsp;
+    | <a class="text-xl" href="/wf/fornax_alliance">Fornax Alliance</a>&nbsp;
+    | <a class="text-xl" href="/wf/cleaving_glaive">Cleaving Glaive</a>&nbsp;
+    |
   </div>
   <!-- <br/>
   <div class="text-2xl">Operations</div>

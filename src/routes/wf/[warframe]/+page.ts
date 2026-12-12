@@ -19,7 +19,10 @@ import {
   urielStore,
   vorunaStore,
 } from '$lib/stores/WarframeStores';
-import { fornaxAllianceStore } from '$lib/stores/FactionStores';
+import {
+  cleavingGlaiveStore,
+  fornaxAllianceStore,
+} from '$lib/stores/FactionStores';
 
 const DATA: Record<string, WarframeStore> = {
   follie: follieStore,
@@ -39,6 +42,7 @@ const DATA: Record<string, WarframeStore> = {
   'incarnon-adapters': incarnonAdapterStore,
   praghasa: praghasaStore,
   fornax_alliance: fornaxAllianceStore,
+  cleaving_glaive: cleavingGlaiveStore,
 };
 
 export const load: PageLoad = ({ params }) => {
