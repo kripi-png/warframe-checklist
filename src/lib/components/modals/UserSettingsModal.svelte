@@ -54,7 +54,14 @@ const settings: LocalSettings = $derived(
           </FormField>
         {:else if typeof value === "number"}
           <FormField>
-            <Textfield type="number" {value} onchange={(e) => settingsStore.setSetting(settingKey, Number(e.target.value))} />
+            <Textfield
+              type="number"
+              {value}
+              onchange={(e) => settingsStore.setSetting(
+                settingKey,
+                Number((e.target as HTMLInputElement).value)
+              )}
+            />
             {#snippet label()}
               <span>{itemName(settingKey)}</span>
             {/snippet}
