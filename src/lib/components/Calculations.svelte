@@ -20,8 +20,9 @@ const totalNeeded = $derived.by(() => {
   const needed = warframeStore.getTotalNeeded(includeHelminthSacrifice);
   for (const resource in needed) {
     needed[resource] -=
-      warframeStore.balance.find((balance) => balance.resourceId === resource)
-        ?.quantity ?? 0;
+      warframeStore.balance
+        .concat(warframeStore.standingItems)
+        .find((balance) => balance.resourceId === resource)?.quantity ?? 0;
   }
   return needed;
 });
