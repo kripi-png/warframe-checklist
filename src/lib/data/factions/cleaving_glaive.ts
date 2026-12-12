@@ -108,7 +108,7 @@ const catulastSection: PageSection = {
 
 export const tau2Page: AcquisitionPage = {
   id: 'tau1',
-  name: 'Fornax Alliance',
+  name: 'Cleaving Glaive',
 
   sections: [ranksSection, neresshSection, catulastSection],
 };
