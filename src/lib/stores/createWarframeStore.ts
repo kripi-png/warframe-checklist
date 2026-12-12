@@ -6,6 +6,7 @@ import type {
   Item,
   PageSection,
   SectionItem,
+  StandingItem,
 } from '$lib/data/types';
 import { PersistedState } from 'runed';
 import { CURRENT_VERSION, migrate } from '$lib/migrations';
@@ -15,17 +16,19 @@ export function createWarframeStore(
   data: AcquisitionPage,
   items: Item[],
   initialBalance: Cost[] = [],
+  initialStandingItems: StandingItem[] = [],
 ) {
   const initialState = {
     version: CURRENT_VERSION,
     balance: initialBalance,
+    standingItems: initialStandingItems,
     acquired: {},
     history: [],
   };
 
   const state = new PersistedState<AcquisitionState>(key, initialState);
 
-  state.current = migrate(state.current);
+  state.current = migrate(state.current, initialState);
 
   return {
     get data() {
@@ -42,6 +45,10 @@ export function createWarframeStore(
 
     get balance() {
       return state.current.balance;
+    },
+
+    get standingItems() {
+      return state.current.standingItems;
     },
 
     get version() {
@@ -143,11 +150,19 @@ export function createWarframeStore(
       const costs = this.getSectionItem(itemId)?.cost;
       if (!costs) return false;
 
+      const costsIds = costs.map(cost => cost.resourceId)
+
       // loop through user's balance and compare the items to item cost object
-      for (const balance of state.current.balance) {
+      for (const balance of state.current.balance.concat(
+        state.current.standingItems,
+      )) {
+        // if item doesn't cost current item, skip it
+        if (!costsIds.includes(balance.resourceId)) continue;
+
         const _cost = costs.find(
           (cost) => cost.resourceId === balance.resourceId,
         );
+
         if (!_cost) return false;
         if (_cost.quantity > balance.quantity) return false;
       }
@@ -174,9 +189,19 @@ export function createWarframeStore(
           : balance;
       });
 
+      const standingItems = state.current.standingItems.map((standingItem) => {
+        const cost = item.cost!.find(
+          (cost) => cost.resourceId === standingItem.resourceId,
+        );
+        return cost
+          ? { ...standingItem, quantity: standingItem.quantity - cost.quantity }
+          : standingItem;
+      });
+
       state.current = {
         ...state.current,
         balance,
+        standingItems,
         acquired: {
           ...state.current.acquired,
           [itemId]: acquired + count,

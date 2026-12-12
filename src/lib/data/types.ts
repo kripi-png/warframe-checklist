@@ -25,6 +25,10 @@ export interface Cost {
   quantity: number;
 }
 
+export interface StandingItem extends Cost {
+  standing: number;
+}
+
 export interface SectionItem {
   itemId: string;
   cost?: Cost[];
@@ -47,6 +51,7 @@ export interface AcquisitionPage {
 export interface AcquisitionState {
   version: number;
   balance: Cost[];
+  standingItems: StandingItem[];
   acquired: Record<string, number>;
   history: HistoryEntry[];
 }

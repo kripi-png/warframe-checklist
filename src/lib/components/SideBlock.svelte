@@ -10,12 +10,14 @@ type Props = {
   warframeStore: WarframeStore;
   isHistoryOpen: boolean;
   isSettingsOpen: boolean;
+  isStandingOpen: boolean;
 };
 
 let {
   warframeStore,
   isHistoryOpen = $bindable(),
   isSettingsOpen = $bindable(),
+  isStandingOpen = $bindable(),
 }: Props = $props();
 </script>
 
@@ -32,6 +34,7 @@ let {
   <ResetDataButton checklist={warframeStore} />
   <Button onclick={() => isHistoryOpen=true}>History</Button>
   <Button onclick={() => isSettingsOpen=true}>Settings</Button>
+  <Button onclick={() => isStandingOpen=true}>Standing Items</Button>
 </Paper>
 
 <Calculations warframeStore={warframeStore} />

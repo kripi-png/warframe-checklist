@@ -6,6 +6,7 @@ import type { PageProps } from './$types';
 import SideBlock from '$lib/components/SideBlock.svelte';
 import HistoryModal from '$lib/components/modals/HistoryModal.svelte';
 import UserSettingsModal from '$lib/components/modals/UserSettingsModal.svelte';
+import StandingItemModal from '$lib/components/modals/StandingItemModal.svelte';
 
 layout({ custom });
 
@@ -15,6 +16,7 @@ setChecklistContext((() => data.warframeStore)());
 
 let isHistoryOpen = $state(false);
 let isSettingsOpen = $state(false);
+let isStandingOpen = $state(false);
 </script>
 
 <svelte:head>
@@ -23,10 +25,15 @@ let isSettingsOpen = $state(false);
 
 {#snippet custom()}
   {#if data.warframeStore}
-    <SideBlock warframeStore={data.warframeStore} bind:isHistoryOpen bind:isSettingsOpen />
+    <SideBlock warframeStore={data.warframeStore} bind:isHistoryOpen bind:isSettingsOpen bind:isStandingOpen />
   {/if}
 {/snippet}
 
 <ItemChecklists />
 <HistoryModal bind:open={isHistoryOpen} store={data.warframeStore} />
 <UserSettingsModal bind:open={isSettingsOpen} />
+<StandingItemModal
+  bind:open={isStandingOpen}
+  factionName={data.warframeStore.data.name}
+  standingItems={data.warframeStore.standingItems}
+/>

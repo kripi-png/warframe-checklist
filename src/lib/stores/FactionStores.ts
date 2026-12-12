@@ -17,14 +17,14 @@ export const cleavingGlaiveStore = createWarframeStore(
   'tau2',
   tau2Page,
   factionTau2Items,
+  [{ resourceId: 'standing', quantity: 0 }],
   [
-    { resourceId: 'standing', quantity: 0 },
-    { resourceId: 'vespidae', quantity: 0 },
-    { resourceId: 'mantodea', quantity: 0 },
-    { resourceId: 'apexis', quantity: 0 },
-    { resourceId: 'blattodea', quantity: 0 },
-    { resourceId: 'coprophage', quantity: 0 },
-    { resourceId: 'coleoptera', quantity: 0 },
+    { resourceId: 'vespidae', quantity: 0, standing: 5000 },
+    { resourceId: 'mantodea', quantity: 0, standing: 2500 },
+    { resourceId: 'apexis', quantity: 0, standing: 2500 },
+    { resourceId: 'blattodea', quantity: 0, standing: 2000 },
+    { resourceId: 'coprophage', quantity: 0, standing: 1000 },
+    { resourceId: 'coleoptera', quantity: 0, standing: 500 },
   ],
 );
 
