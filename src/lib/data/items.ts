@@ -1089,7 +1089,7 @@ export const factionTau1Items: Item[] = [
   { id: 'blockbuster', type: 'other' }, // rank 5
 
   // takkatamma
-  { id: 'brysko-blueprint', type: 'warframe-part', isDrop: true },
+  { id: 'brysko-blueprint', type: 'warframe-part', isDrop: false },
   { id: 'brysko-chassis-blueprint', type: 'warframe-part', isDrop: true },
   { id: 'brysko-neuroptics-blueprint', type: 'warframe-part', isDrop: true },
   { id: 'brysko-systems-blueprint', type: 'warframe-part', isDrop: true },
