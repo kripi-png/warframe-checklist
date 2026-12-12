@@ -5,6 +5,7 @@ import Switch from '@smui/switch';
 import FormField from '@smui/form-field';
 import { settingsStore } from '$lib/stores/UserSettings';
 import { itemName } from '$lib/utils';
+import Textfield from '@smui/textfield';
 
 type Props = {
   open: boolean;
@@ -15,6 +16,7 @@ let { open = $bindable() }: Props = $props();
 const defaultSettings = {
   hideCompleted: false,
   includeHelminthSacrifice: false,
+  masteryRank: 30,
 };
 
 type LocalSettings = typeof defaultSettings;
@@ -41,14 +43,23 @@ const settings: LocalSettings = $derived(
   <Content id="form-content">
 
     {#each settingKeys as settingKey}
-      {@const checked = settings[settingKey]}
+      {@const value = settings[settingKey]}
       <div>
-        <FormField>
-          <Switch {checked} onSMUISwitchChange={() => settingsStore.setSetting(settingKey, !checked)} />
-          {#snippet label()}
-            <span>{itemName(settingKey)}</span>
-          {/snippet}
-        </FormField>
+        {#if typeof value === "boolean"}
+          <FormField>
+            <Switch {value} onSMUISwitchChange={() => settingsStore.setSetting(settingKey, !value)} />
+            {#snippet label()}
+              <span>{itemName(settingKey)}</span>
+            {/snippet}
+          </FormField>
+        {:else if typeof value === "number"}
+          <FormField>
+            <Textfield type="number" {value} onchange={(e) => settingsStore.setSetting(settingKey, Number(e.target.value))} />
+            {#snippet label()}
+              <span>{itemName(settingKey)}</span>
+            {/snippet}
+          </FormField>
+        {/if}
       </div>
     {/each}
   </Content>

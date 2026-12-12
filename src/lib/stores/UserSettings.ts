@@ -4,6 +4,7 @@ export type UserSettings = {
   language: 'en';
   hideCompleted: boolean;
   includeHelminthSacrifice: boolean;
+  masteryRank: number;
   [key: `section_open::${string}`]: boolean;
 };
 
@@ -13,6 +14,7 @@ export function createSettingsStore() {
   const initialState: Partial<UserSettings> = {
     language: 'en',
     includeHelminthSacrifice: true,
+    masteryRank: 30,
   };
   const state = new PersistedState<Partial<UserSettings>>(
     'user_settings',

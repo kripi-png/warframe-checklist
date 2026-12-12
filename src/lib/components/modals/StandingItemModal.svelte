@@ -2,8 +2,9 @@
 import Dialog, { Title, Content, Actions } from '@smui/dialog';
 import Button from '@smui/button';
 import { itemName } from '$lib/utils';
-import type { Cost, StandingItem } from '$lib/data/types';
+import type { StandingItem } from '$lib/data/types';
 import Textfield from '@smui/textfield';
+import { settingsStore } from '$lib/stores/UserSettings';
 
 type Props = {
   open: boolean;
@@ -12,6 +13,9 @@ type Props = {
 };
 
 let { open = $bindable(), factionName, standingItems }: Props = $props();
+
+const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);
+const standingDailyCap = $derived(16_000 + masteryRank * 500);
 </script>
 
 <Dialog
@@ -33,8 +37,9 @@ let { open = $bindable(), factionName, standingItems }: Props = $props();
   </Content>
 
   <Content id="totals">
-    <p>Total Standing: {standingItems.reduce((sum, item) => sum + item.quantity * item.standing, 0)}</p>
-    <p>Lasts for: x Days (todo)</p>
+    {@const totalStanding = standingItems.reduce((sum, item) => sum + item.quantity * item.standing, 0)}
+    <p>Total Standing: {totalStanding}</p>
+    <p>Lasts for: {(totalStanding / standingDailyCap).toFixed(2)} Days <small>Daily Cap {standingDailyCap} at MR {masteryRank}</small></p>
   </Content>
 
   <Actions>
