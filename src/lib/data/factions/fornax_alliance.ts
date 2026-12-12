@@ -15,11 +15,11 @@ const ranksSection: PageSection = {
   id: 'ranks',
   name: 'Ranks',
   items: [
-    { itemId: 'curiosity', cost: [standing(5000) /*, bits(10_000)*/] },
-    { itemId: 'feature', cost: [standing(22_000) /*, bits(25_000)*/] },
-    { itemId: 'headliner', cost: [standing(44_000) /*, bits(50_000)*/] },
-    { itemId: 'celebrity', cost: [standing(70_000) /*, bits(100_000)*/] },
-    { itemId: 'blockbuster', cost: [standing(99_000) /*, bits(200_000)*/] },
+    { itemId: 'curiosity', cost: [standing(5000), chips(10_000)] },
+    { itemId: 'feature', cost: [standing(22_000), chips(20_000)] },
+    { itemId: 'headliner', cost: [standing(44_000), chips(30_000)] },
+    { itemId: 'celebrity', cost: [standing(70_000), chips(40_000)] },
+    { itemId: 'blockbuster', cost: [standing(99_000), chips(50_000)] },
   ],
 };
 
