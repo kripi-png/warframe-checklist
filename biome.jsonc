@@ -461,5 +461,10 @@
   "assist": {
     "enabled": true,
     "actions": { "source": { "organizeImports": "off" } }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
   }
 }
