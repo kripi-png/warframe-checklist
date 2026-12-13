@@ -3,6 +3,7 @@ import { getChecklistContext } from '$lib/context/checklist';
 import type { PageSection } from '$lib/data/types';
 import { settingsStore } from '$lib/stores/UserSettings';
 import { getCostSpan, getRotationStartDate } from '$lib/utils';
+import Button from '@smui/button';
 import Tooltip, { Label, Wrapper } from '@smui/tooltip';
 
 type Props = {
@@ -11,7 +12,12 @@ type Props = {
   completedCount: number;
   rotation: number | null;
 };
-let { section, completedCount, isOpen = $bindable(), rotation }: Props = $props();
+let {
+  section,
+  completedCount,
+  isOpen = $bindable(),
+  rotation,
+}: Props = $props();
 const checklist = getChecklistContext();
 
 const includeHelminthSacrifice = $derived(
@@ -52,15 +58,20 @@ const handleOpenToggle = () => {
   <button onclick={handleOpenToggle}>{isOpen? '⬆️' : '⬇️'}</button>
 </h2>
 <h3 class="text-center">{completedCount} / {section.items.length}</h3>
-{#if isOpen}
-  <h3 class="text-center">
-    {#each Object.entries(totalCost) as cost}
-      <p>
-        {@html getCostSpan(
-          { resourceId: cost[0], quantity: cost[1] },
-          true
-        )}
-      </p>
-    {/each}
-  </h3>
-{/if}
+<div class="text-center my-2">
+  <Wrapper>
+    <Button ripple={false}>Total Resources</Button>
+    <Tooltip>
+      <Label>
+        {#each Object.entries(totalCost) as cost}
+          <p class="text-base">
+            {@html getCostSpan(
+              { resourceId: cost[0], quantity: cost[1] },
+              true
+            )}
+          </p>
+        {/each}
+      </Label>
+    </Tooltip>
+  </Wrapper>
+</div>
