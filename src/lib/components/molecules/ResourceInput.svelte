@@ -1,7 +1,8 @@
 <script lang="ts">
 import type { Cost } from '$lib/data/types';
 import { itemName } from '$lib/utils';
-import TextField from '@smui/textfield';
+import * as Field from '$lib/components/ui/field/index.js';
+import { Input } from '$lib/components/ui/input/index.js';
 
 interface Props {
   resource: Cost;
@@ -10,7 +11,7 @@ interface Props {
 
 let { resource, setBalance }: Props = $props();
 
-let inputValue = $state("0");
+let inputValue = $state('0');
 $effect(() => {
   inputValue = resource.quantity.toString();
 });
@@ -37,8 +38,7 @@ const parseInput = () => {
 };
 </script>
 
-<TextField
-  bind:value={inputValue}
-  label={`Owned ${itemName(resource.resourceId)}`}
-  onfocusout={parseInput}
-/>
+<Field.Field>
+  <Field.Label>{itemName(resource.resourceId)}</Field.Label>
+  <Input bind:value={inputValue} onfocusout={parseInput} />
+</Field.Field>
