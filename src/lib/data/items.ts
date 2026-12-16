@@ -1173,13 +1173,13 @@ export const factionTau1Items: Item[] = [
 
   // vyathan
   { id: 'clocked-in-honoria', type: 'other' },
-  { id: 'dabormu-bp', type: 'weapon-part' },
-  { id: 'dabormu-blade-blueprint', type: 'weapon-part' },
-  { id: 'dabormu-handle-blueprint', type: 'weapon-part' },
-  { id: 'rain-and-shine-bp', type: 'weapon-part' },
+  { id: 'dabormu-blueprint', type: 'weapon-part' },
+  { id: 'dabormu-blade-blueprint', type: 'weapon-part', amountNeeded: 2 },
+  { id: 'dabormu-handle-blueprint', type: 'weapon-part', amountNeeded: 2 },
+  { id: 'rain-and-shine-blueprint', type: 'weapon-part' },
   { id: 'r-and-s-l-gauntlet-blueprint', type: 'weapon-part' },
   { id: 'r-and-s-r-gauntlet-blueprint', type: 'weapon-part' },
-  { id: 'vondar-bp', type: 'weapon-part' },
+  { id: 'vondar-blueprint', type: 'weapon-part' },
   { id: 'vondar-barrel-blueprint', type: 'weapon-part' },
   { id: 'vondar-receiver-blueprint', type: 'weapon-part' },
   { id: 'vondar-stock-blueprint', type: 'weapon-part' },
