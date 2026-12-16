@@ -1,9 +1,12 @@
+
 <script lang="ts">
 import type { Cost } from '$lib/data/types';
 import type { WarframeStore } from '$lib/stores/createWarframeStore';
 import { itemName, minutesToSeconds } from '$lib/utils';
-import Button from '@smui/button';
-import Textfield from '@smui/textfield';
+
+import { Input } from '$lib/components/ui/input/index.js';
+import { Label } from '$lib/components/ui/label/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
 
 type Props = {
   costResourceIds: string[];
@@ -13,8 +16,9 @@ type Props = {
 let { costResourceIds, store }: Props = $props();
 
 let durationValue = $state('');
-let rewardValues = $state<Record<string, number>>(
-  Object.fromEntries((() => costResourceIds)().map((id) => [id, 0])),
+
+let rewardValues = $derived<Record<string, number>>(
+  Object.fromEntries(costResourceIds.map((id) => [id, 0])),
 );
 
 $effect(() => {
@@ -57,25 +61,40 @@ function resetForm() {
 }
 </script>
 
-<form onsubmit={(event) => {
-  event.preventDefault();
-  addRun();
-}}>
-  <div class="flex gap-1">
-    <Textfield
-      bind:value={durationValue}
-      label="Duration (mm:ss)"
-      variant="filled"
-    />
+<form
+  class="space-y-3"
+  onsubmit={(event) => {
+    event.preventDefault();
+    addRun();
+  }}
+>
+  <div class="flex flex-wrap items-end gap-3">
+    <div class="w-32 shrink-0 space-y-1.5">
+      <Label for="history-duration">Duration (mm:ss)</Label>
+      <Input
+        id="history-duration"
+        bind:value={durationValue}
+        placeholder="00:00"
+      />
+    </div>
 
     {#each costResourceIds as id}
-      <Textfield
-        class="no-buttons"
-        variant="filled"
-        bind:value={rewardValues[id]}
-        label={itemName(id)}
-      />
+      <div class="w-24 shrink-0 space-y-1.5">
+        <Label for={`reward-${id}`} class="truncate">
+          {itemName(id)}
+        </Label>
+        <Input
+          id={`reward-${id}`}
+          type="number"
+          min={0}
+          bind:value={rewardValues[id]}
+          class="tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+        />
+      </div>
     {/each}
   </div>
-  <Button type="submit">Add</Button>
+
+  <div class="flex justify-end">
+    <Button type="submit">Add</Button>
+  </div>
 </form>
