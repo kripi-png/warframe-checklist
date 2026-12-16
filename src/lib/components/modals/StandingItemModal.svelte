@@ -1,10 +1,12 @@
 <script lang="ts">
-import Dialog, { Title, Content, Actions } from '@smui/dialog';
-import Button from '@smui/button';
 import { itemName } from '$lib/utils';
 import type { StandingItem } from '$lib/data/types';
-import Textfield from '@smui/textfield';
 import { settingsStore } from '$lib/stores/UserSettings';
+
+import * as Dialog from '$lib/components/ui/dialog/index.js';
+import { Input } from '$lib/components/ui/input/index.js';
+import { Label } from '$lib/components/ui/label/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
 
 type Props = {
   open: boolean;
@@ -16,33 +18,67 @@ let { open = $bindable(), factionName, standingItems }: Props = $props();
 
 const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);
 const standingDailyCap = $derived(16_000 + masteryRank * 500);
+
+const totalStanding = $derived(
+  standingItems.reduce((sum, item) => sum + item.quantity * item.standing, 0),
+);
+
+const daysRequired = $derived(totalStanding / standingDailyCap);
 </script>
 
-<Dialog
-  bind:open
-  aria-labelledby="buttons-title"
-  aria-describedby="buttons-content"
-  autoStackButtons={false}
->
-  <Title id="form-title">Standing Items - {factionName}</Title>
-  <Content id="form-content">
-    {#each standingItems as item}
-      <Textfield
-        class="no-buttons"
-        variant="filled"
-        bind:value={item.quantity}
-        label={itemName(item.resourceId)}
-      />
-    {/each}
-  </Content>
+<Dialog.Root bind:open>
+  <Dialog.Content class="sm:max-w-md">
+    <Dialog.Header>
+      <Dialog.Title>
+        Standing Items - {factionName}
+      </Dialog.Title>
+      <Dialog.Description>
+        Set the quantities of items you want to exchange for standing.
+      </Dialog.Description>
+    </Dialog.Header>
 
-  <Content id="totals">
-    {@const totalStanding = standingItems.reduce((sum, item) => sum + item.quantity * item.standing, 0)}
-    <p>Total Standing: {totalStanding}</p>
-    <p>Lasts for: {(totalStanding / standingDailyCap).toFixed(2)} Days <small>Daily Cap {standingDailyCap} at MR {masteryRank}</small></p>
-  </Content>
+    <div class="space-y-4 py-2">
+      {#each standingItems as item}
+        <div class="flex items-center justify-between gap-4">
+          <Label for={`standing-${item.resourceId}`}>
+            {itemName(item.resourceId)}
+          </Label>
 
-  <Actions>
-    <Button>Close</Button>
-  </Actions>
-</Dialog>
+          <Input
+            id={`standing-${item.resourceId}`}
+            type="number"
+            min={0}
+            bind:value={item.quantity}
+            class="w-24 text-right tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          />
+        </div>
+      {/each}
+    </div>
+
+    <div class="space-y-2 rounded-md bg-muted p-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm text-muted-foreground">Total Standing</span>
+        <span class="font-semibold tabular-nums">
+          {totalStanding.toLocaleString()}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-sm text-muted-foreground">Days Required</span>
+        <span class="font-semibold tabular-nums">
+          {daysRequired.toFixed(2)} days
+        </span>
+      </div>
+
+      <p class="text-xs text-muted-foreground">
+        Daily cap: {standingDailyCap.toLocaleString()} at MR {masteryRank}
+      </p>
+    </div>
+
+    <Dialog.Footer>
+      <Dialog.Close>
+        <Button variant="outline">Close</Button>
+      </Dialog.Close>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>
