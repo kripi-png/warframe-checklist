@@ -1,5 +1,8 @@
 <script lang="ts">
-import Button, { Group } from '@smui/button';
+import Minus from '@lucide/svelte/icons/minus';
+import Plus from '@lucide/svelte/icons/plus';
+import { Button } from '$lib/components/ui/button';
+import { Input } from '$lib/components/ui/input';
 
 interface Props {
   value: number;
@@ -38,32 +41,32 @@ const _onChange = (newValue: number) => {
 };
 </script>
 
-<Group class="flex basis-full justify-center">
-  <!-- decrement button -->
-  <Button class="compact-item" onclick={decrement} aria-label="decrement">
-    <i class="fa-solid fa-minus"></i>
+<div class="flex basis-full items-center justify-center">
+  <Button
+    variant="outline"
+    size="icon"
+    class="size-8 shrink-0 rounded-r-none"
+    onclick={decrement}
+    aria-label="Decrement"
+  >
+    <Minus class="size-3.5" />
   </Button>
 
-  <!-- count -->
-  <input
-    onchange={(e) => _onChange(Number(e.currentTarget.value))}
+  <Input
     {...rest}
-    class="w-10 text-center compact-item"
-    bind:value
     type="number"
+    bind:value
+    onchange={(e) => _onChange(Number(e.currentTarget.value))}
+    class="h-8 w-12 rounded-none px-1 text-center text-sm tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
   />
 
-  <!-- increment button -->
-  <Button class="compact-item" onclick={increment} aria-label="increment">
-    <i class="fa-solid fa-plus"></i>
+  <Button
+    variant="outline"
+    size="icon"
+    class="size-8 shrink-0 rounded-l-none"
+    onclick={increment}
+    aria-label="Increment"
+  >
+    <Plus class="size-3.5" />
   </Button>
-</Group>
-
-<style>
-  :global(.compact-item) {
-    min-width: 32px;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-  }
-</style>
+</div>

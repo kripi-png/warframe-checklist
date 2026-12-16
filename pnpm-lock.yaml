@@ -225,8 +225,8 @@ importers:
         specifier: ^3.12.4
         version: 3.12.4
       '@lucide/svelte':
-        specifier: ^1.91.0
-        version: 1.91.0(svelte@5.57.1)
+        specifier: ^1.92.0
+        version: 1.92.0(svelte@5.57.1)
       '@masonry-grid/svelte':
         specifier: ^1.1.2
         version: 1.1.2(svelte@5.57.1)
@@ -612,8 +612,8 @@ packages:
   '@lix-js/sdk@0.17.0':
     resolution: {integrity: sha512-xplbKYEokKbm0/soUy9eXlROF55Si1J9HK97iwJrNl/av1VixZ2mvpDTa0QsX96UyxFnzkXru6hngjtIJTl73g==}
 
-  '@lucide/svelte@1.91.0':
-    resolution: {integrity: sha512-o/xI0YhNkMQrsvfRsYpIvIqYa62Z/1R5nXnsHISLUBJGKG47esEPv5wssKdEuqB06Lb0l47ivXxoY/qYamUAHQ==}
+  '@lucide/svelte@1.92.0':
+    resolution: {integrity: sha512-dcz3GF3CRZ16nEGV4wp8XwZNvoJLr8ccqKu3+XSn2DlYbWU6AL7C1CfCGfz9txtKX/REC9D+M5fBby5piY/Big==}
     peerDependencies:
       svelte: ^5
 
@@ -2229,7 +2229,7 @@ snapshots:
       '@lix-js/sdk-linux-x64': 0.17.0
       '@lix-js/sdk-win32-x64': 0.17.0
 
-  '@lucide/svelte@1.91.0(svelte@5.57.1)':
+  '@lucide/svelte@1.92.0(svelte@5.57.1)':
     dependencies:
       svelte: 5.57.1
 

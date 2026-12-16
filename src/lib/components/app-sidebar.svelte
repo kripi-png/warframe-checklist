@@ -65,7 +65,9 @@ const goHome = () => {
     <Sidebar.Menu>
       <Sidebar.MenuItem class="flex gap-2 px-2">
         <Button class="flex-1" onclick={() => isHistoryOpen=true}>History</Button>
-        <Button class="flex-1" onclick={() => isStandingOpen=true}>Standing Items</Button>
+        {#if warframeStore.standingItems.length}
+          <Button class="flex-1" onclick={() => isStandingOpen=true}>Standing Items</Button>
+        {/if}
       </Sidebar.MenuItem>
     </Sidebar.Menu>
 

@@ -20,7 +20,7 @@
     "@fontsource-variable/outfit": "^5.3.1",
     "@inlang/paraglide-js": "^2.25.4",
     "@internationalized/date": "^3.12.4",
-    "@lucide/svelte": "^1.91.0",
+    "@lucide/svelte": "^1.92.0",
     "@masonry-grid/svelte": "^1.1.2",
     "@smui/button": "^9.0.2",
     "@smui/common": "^9.0.2",
