@@ -23,7 +23,7 @@ setLocale(settingsStore.getSetting('language') ?? 'en');
   {#if slots.custom}
     {@render slots.custom()}
   {/if}
-  <main class="w-full ml-2">
+  <main class="w-full ml-2 bg-background">
     <Sidebar.Trigger />
     <Tooltip.Provider>
       {@render children()}

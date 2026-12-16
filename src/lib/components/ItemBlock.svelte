@@ -40,7 +40,7 @@ const isCompleted = $derived(
 let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
 </script>
 
-<Card.Root class="gap-0 overflow-hidden rounded-lg border-0 bg-muted py-0 shadow-none">
+<Card.Root class="gap-0 overflow-hidden rounded-lg py-0 shadow-none">
   <Card.Header class="px-2 pb-2 pt-2">
     <BlockTitleArea
       bind:isOpen
