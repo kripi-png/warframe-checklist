@@ -116,18 +116,20 @@ const handleOpenToggle = () => {
         </span>
       </Tooltip.Trigger>
 
-      <Tooltip.Content>
-        <div class="space-y-1">
-          {#each Object.entries(totalCost) as cost}
-            <p class="text-sm">
-              {@html getCostSpan(
-                { resourceId: cost[0], quantity: cost[1] },
-                true
-              )}
-            </p>
-          {/each}
-        </div>
-      </Tooltip.Content>
+      {#if Object.keys(totalCost).length}
+        <Tooltip.Content>
+          <div class="space-y-1">
+            {#each Object.entries(totalCost) as cost}
+              <p class="text-sm">
+                {@html getCostSpan(
+                  { resourceId: cost[0], quantity: cost[1] },
+                  true
+                )}
+              </p>
+            {/each}
+          </div>
+        </Tooltip.Content>
+      {/if}
     </Tooltip.Root>
   </div>
 </div>
