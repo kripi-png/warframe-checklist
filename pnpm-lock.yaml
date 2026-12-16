@@ -230,36 +230,6 @@ importers:
       '@masonry-grid/svelte':
         specifier: ^1.1.2
         version: 1.1.2(svelte@5.57.1)
-      '@smui/button':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/common':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/data-table':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/dialog':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/form-field':
-        specifier: ^9.0.6
-        version: 9.0.6
-      '@smui/layout-grid':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/paper':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/switch':
-        specifier: ^9.0.6
-        version: 9.0.6
-      '@smui/textfield':
-        specifier: ^9.0.2
-        version: 9.0.2
-      '@smui/tooltip':
-        specifier: ^9.0.2
-        version: 9.0.2
       '@sveltejs/adapter-auto':
         specifier: ^7.0.1
         version: 7.0.1(@sveltejs/kit@2.70.3(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.1)(vite@8.4.2(@types/node@26.6.3)(jiti@2.7.0)))(svelte@5.57.1)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.3)(jiti@2.7.0)))
@@ -873,81 +843,6 @@ packages:
 
   '@sinclair/typebox@0.31.30':
     resolution: {integrity: sha512-MGsM7bVmHg3sUKCphlu3SGQ+T+5JTbygZWYArfKQCW5anJeACHeqLhcnf+R7XlCWZ+QR3C8JTBx3kCKJTN69ow==}
-
-  '@smui/button@9.0.2':
-    resolution: {integrity: sha512-WpbCYTMN4o7R1KSm5pX8X2nihW8zH57ikgWQgyJGLeiBFTvGliMxQ8zOEtQZXSfRJjf67nU6qE1eNVW+TCdGWw==}
-
-  '@smui/checkbox@9.0.6':
-    resolution: {integrity: sha512-0J2/QTAxVL10FbeRWGjqP/kHO0myU4c3IiRqIwMpSOCAVR5d0G4XvFMj+9rJKtaWxBcFsrX9A0CsIy46JJ72bg==}
-
-  '@smui/common@9.0.2':
-    resolution: {integrity: sha512-m2x8E8PJoULAzGL/A85eWdoQu79NADwHGXC32nPZ64K6BidoZa1gju1cOL7a9dWkcKxOlQ9mta6gVHMXqXVvzg==}
-
-  '@smui/common@9.0.6':
-    resolution: {integrity: sha512-wWQ+4ixA0PjlHGlF9rTD8UKOxbyZlMGz0IKIwDqgo2189v9LOJFIHoqXfZO8b0YXcK0pO82M85xsvcUXkTcv1g==}
-
-  '@smui/data-table@9.0.2':
-    resolution: {integrity: sha512-Yh4z7kYeq7do55vLe8hPM9rApXrwDk0n0weGVMq9m9XycNh9oEkydgl8EzSes8pcrUlC2dSTiE3HQRS+V6RYqA==}
-
-  '@smui/dialog@9.0.2':
-    resolution: {integrity: sha512-+gg8lkt5lOmkLgKTjNVmsO4u1DFGYSkJkLh+XHGM1ApUOvoKXbnj3tClhObujBvyErhkgObcs4LG09REc68zQA==}
-
-  '@smui/floating-label@9.0.2':
-    resolution: {integrity: sha512-fTW3C9HMg0202hNvq9qYdGHgqbaUic3wG/bdyXAy5+luFAA/j2fsVISzQ/Ph/e6v7yTaNWQHaTpObJ8rokUqGA==}
-
-  '@smui/form-field@9.0.6':
-    resolution: {integrity: sha512-dfVmdDsPBglrqGC+3qKD2GTh3Ef/JTKDeQZFe12IVk7hV21c2daUSdbugjPYjnPYuUNVksmC7CQ1KFovBCYwhg==}
-
-  '@smui/icon-button@9.0.2':
-    resolution: {integrity: sha512-uUNnHfJNC6PMlRESWc0DZHCHZugL8s+l0DGT2QZ/p5HIb5hl7hXhRofWU+lV/1gg/tKz/hSb1Lt6iPPjt5RtTw==}
-
-  '@smui/layout-grid@9.0.2':
-    resolution: {integrity: sha512-Ru+We888GOyF8xkbcwZiZR60o5Co784AR4U9kTjJd6rcWvZc/VLJ29BT6COxFPSUk2RghpWh+UAkQKlLn1WOGw==}
-
-  '@smui/line-ripple@9.0.2':
-    resolution: {integrity: sha512-qEZ0FRfN5FyFwjEqlsC+ZSoUO2l78CpkQtNWkkjBoNrqaZX/1TnJBWMU87Jo6R7l7Lr2nOvNTODe/AGHo9A1qQ==}
-
-  '@smui/linear-progress@9.0.2':
-    resolution: {integrity: sha512-XgxMB4BYkLxo1R/sBpN0vzZQxOxcn3diqIiXFsEx+RVlnt/y946+EhmoqZo0aA4xo6kF52gn7wO9aRKFndj8cQ==}
-
-  '@smui/list@9.0.2':
-    resolution: {integrity: sha512-o/TaUhW9tGdS9/QL1pNtIlybV/Lt7ktpe0bdGOkSmeaqEvrlY0OIJXi16ouAVTf9Rsm/FhKh1polAqgJ9ECLkw==}
-
-  '@smui/menu-surface@9.0.2':
-    resolution: {integrity: sha512-e2gtCxPYvK5v/tgrMDjPQvyMMk/kP4MQ/apEzJEJz/0y+7LVy4Jasm2b6sgkkC+5pP/Bt3XQHYSN8d2T2TF4jA==}
-
-  '@smui/menu@9.0.2':
-    resolution: {integrity: sha512-mafqS67FsPDzqG8OsP+o9sUzTXfvHNIUaTlS/PREWej6svQjsqEGKXVFVALICzqmXg4azhPJ35wufRC0mJckNw==}
-
-  '@smui/notched-outline@9.0.2':
-    resolution: {integrity: sha512-hs4tECH99W3N/H5ATCe41qkYgepQfAzPHAtFPrQzOMODO2bKpW9p3WpQWm9Pe9kyHebg66zUYTeNYv4KlejWlw==}
-
-  '@smui/paper@9.0.2':
-    resolution: {integrity: sha512-2MtIRFZ8tqPIYCFOcB98npbhEno2WHGGAKs28i3S/E9kjUpGLIN2N0lBolUL1a95XMhacxKm5oq+IVya5a67HA==}
-
-  '@smui/ripple@9.0.2':
-    resolution: {integrity: sha512-MNKK20mhyKG8OpUoHU7ZwsaYMJKZqWxCnyvnp66P945SuLGg4/tGw+NI1K2qvSvDZj/vfdjC6JkTBtxmNNbZJQ==}
-
-  '@smui/ripple@9.0.6':
-    resolution: {integrity: sha512-ju3IDWJAor0Lp9N1RPnVS5yStBzuPPEvsEZSlHHWpP4oQkP0xa+pByqKeX+7+Kb1YCzTGYuTcIihDvmavuYLCw==}
-
-  '@smui/select@9.0.2':
-    resolution: {integrity: sha512-hKMReT1Dexctbm3CMUOjWWW7O1m36k9j/fnbroOeiiMY0+R+on1lK5zWzOcxYK/kEFmZdM+7QkgnRFVneK6BJw==}
-
-  '@smui/switch@9.0.6':
-    resolution: {integrity: sha512-RfNvEGYoHXR/0lgpKwKOb8Rm2ODvsMknRHRNpj7DEir95VODOdHOVb47pHSkFZYi+tE8IMTdnL4/VdYq2qtDHA==}
-
-  '@smui/textfield@9.0.2':
-    resolution: {integrity: sha512-iMXfpZu9ImdixV6yugkxtSKonZ/084VF5IQywprl44yrt3Z8enxZ1Ps12y29Q+y57reDVZ8kuiaKTZAOWlQqxg==}
-
-  '@smui/tooltip@9.0.2':
-    resolution: {integrity: sha512-VmoQOqnQPH/VHfdL+6z+UzazeWp37/zROD4sr/IbeT0EuS3bgiG2b30pZ/gMeGGfeE4rCyH5hti3qKHj1+IbyA==}
-
-  '@smui/touch-target@9.0.2':
-    resolution: {integrity: sha512-WZBddE1ifceCtUtGIj5eVGqspUF/RWpEeR55ETxaWgt9SW11o2KJtVEKHswv/5FtuoDyO6zDdSuw7qX74ojtxA==}
-
-  '@smui/touch-target@9.0.6':
-    resolution: {integrity: sha512-MF3dc7XRYvVofCURlppNhTQdJjfGRVM9B9YDRUhxloIIMmDFWPJvAqGlAbF2sFizZ67TwjMvoLtEBRVcwvEWaQ==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -1680,9 +1575,6 @@ packages:
     resolution: {integrity: sha512-xal3CZX1Xlo/k4ApwCFrHVACi9fBqJ7V+mwhBsuf/1IOKbBy098Fex+Wa/5QMubw09pSZ/u8EY8PWgevJsXp1A==}
     engines: {node: '>=6'}
 
-  safevalues@1.2.0:
-    resolution: {integrity: sha512-zIsuhjYvJCjfsfjoim2ab6gLKFYAnTiDSJGh0cC3T44L/4kNLL90hBG2BzrXPrHA3f8Ms8FSJ1mljKH5dVR1cw==}
-
   saxes@6.0.0:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
@@ -2369,146 +2261,6 @@ snapshots:
 
   '@sinclair/typebox@0.31.30': {}
 
-  '@smui/button@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/ripple': 9.0.2
-      '@smui/touch-target': 9.0.2
-
-  '@smui/checkbox@9.0.6':
-    dependencies:
-      '@smui/common': 9.0.6
-      '@smui/ripple': 9.0.6
-      '@smui/touch-target': 9.0.6
-
-  '@smui/common@9.0.2':
-    dependencies:
-      safevalues: 1.2.0
-
-  '@smui/common@9.0.6':
-    dependencies:
-      safevalues: 1.2.0
-
-  '@smui/data-table@9.0.2':
-    dependencies:
-      '@smui/checkbox': 9.0.6
-      '@smui/common': 9.0.2
-      '@smui/icon-button': 9.0.2
-      '@smui/linear-progress': 9.0.2
-      '@smui/list': 9.0.2
-      '@smui/menu': 9.0.2
-      '@smui/ripple': 9.0.2
-      '@smui/select': 9.0.2
-      '@smui/touch-target': 9.0.2
-
-  '@smui/dialog@9.0.2':
-    dependencies:
-      '@smui/button': 9.0.2
-      '@smui/common': 9.0.2
-      '@smui/icon-button': 9.0.2
-      '@smui/ripple': 9.0.2
-      '@smui/touch-target': 9.0.2
-
-  '@smui/floating-label@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/form-field@9.0.6':
-    dependencies:
-      '@smui/common': 9.0.6
-      '@smui/ripple': 9.0.6
-
-  '@smui/icon-button@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/ripple': 9.0.2
-      '@smui/touch-target': 9.0.2
-
-  '@smui/layout-grid@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/line-ripple@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/linear-progress@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/list@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/ripple': 9.0.2
-
-  '@smui/menu-surface@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/menu@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/list': 9.0.2
-      '@smui/menu-surface': 9.0.2
-      '@smui/ripple': 9.0.2
-
-  '@smui/notched-outline@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/floating-label': 9.0.2
-
-  '@smui/paper@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/ripple@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/ripple@9.0.6':
-    dependencies:
-      '@smui/common': 9.0.6
-
-  '@smui/select@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/floating-label': 9.0.2
-      '@smui/line-ripple': 9.0.2
-      '@smui/list': 9.0.2
-      '@smui/menu': 9.0.2
-      '@smui/menu-surface': 9.0.2
-      '@smui/notched-outline': 9.0.2
-      '@smui/ripple': 9.0.2
-      '@smui/touch-target': 9.0.2
-
-  '@smui/switch@9.0.6':
-    dependencies:
-      '@smui/common': 9.0.6
-      '@smui/ripple': 9.0.6
-      safevalues: 1.2.0
-
-  '@smui/textfield@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-      '@smui/floating-label': 9.0.2
-      '@smui/line-ripple': 9.0.2
-      '@smui/notched-outline': 9.0.2
-      '@smui/ripple': 9.0.2
-
-  '@smui/tooltip@9.0.2':
-    dependencies:
-      '@smui/button': 9.0.2
-      '@smui/common': 9.0.2
-      safevalues: 1.2.0
-
-  '@smui/touch-target@9.0.2':
-    dependencies:
-      '@smui/common': 9.0.2
-
-  '@smui/touch-target@9.0.6':
-    dependencies:
-      '@smui/common': 9.0.6
-
   '@standard-schema/spec@1.1.0': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.18.0)':
@@ -3140,8 +2892,6 @@ snapshots:
   sade@1.8.1:
     dependencies:
       mri: 1.2.0
-
-  safevalues@1.2.0: {}
 
   saxes@6.0.0:
     dependencies:
