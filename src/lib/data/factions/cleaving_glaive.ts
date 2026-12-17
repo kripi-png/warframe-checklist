@@ -47,7 +47,15 @@ const ranksSection: PageSection = {
     // rank 5
     {
       itemId: 'glaive-friend',
-      cost: [standing(99_000)],
+      cost: [
+        standing(99_000),
+        bug('vespidae', 1),
+        bug('mantodea', 1),
+        bug('apexis', 1),
+        bug('coprophage', 1),
+        bug('blattodea', 1),
+        bug('coleoptera', 1),
+      ],
     },
   ],
 };
