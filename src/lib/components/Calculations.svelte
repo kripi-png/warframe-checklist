@@ -1,10 +1,11 @@
 <script lang="ts">
 import { settingsStore } from '$lib/stores/UserSettings';
-import { getCostColor, itemName } from '$lib/utils';
+import { itemName } from '$lib/utils';
 import * as Card from '$lib/components/ui/card/index.js';
 import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 import Separator from '$lib/components/ui/separator/separator.svelte';
 import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import Colored from './molecules/Colored.svelte';
 
 type Props = {
   warframeStore: WarframeStore;
@@ -72,12 +73,9 @@ const days = $derived(totalNeeded['standing'] / dailyStandingCap);
     <div class="space-y-2">
       {#each Object.entries(totalNeeded).filter(([, quantity]) => quantity > 0) as [resourceId, quantity]}
         <div class="flex items-center justify-between gap-2 text-sm">
-          <span
-            class="truncate"
-            style={`color: ${getCostColor(resourceId)}`}
-          >
+          <Colored className="truncate" id={resourceId} >
             {itemName(resourceId)}
-          </span>
+          </Colored>
 
           <span class="shrink-0 font-medium tabular-nums">
             {quantity.toLocaleString()}
@@ -101,12 +99,9 @@ const days = $derived(totalNeeded['standing'] / dailyStandingCap);
     <div class="space-y-2">
       {#each Object.entries(averagePerMinutes) as [resourceId, value]}
         <div class="flex items-center justify-between gap-2 text-sm">
-          <span
-            class="truncate"
-            style={`color: ${getCostColor(resourceId)}`}
-          >
+          <Colored className="truncate" id={resourceId} >
             {itemName(resourceId)}
-          </span>
+          </Colored>
 
           <span class="shrink-0 font-medium tabular-nums">
             {value.toFixed(2)}
@@ -174,12 +169,9 @@ const days = $derived(totalNeeded['standing'] / dailyStandingCap);
             {@const seconds = Math.floor((value % 1) * 60)}
 
             <div class="flex items-center justify-between gap-2 text-sm">
-              <span
-                class="truncate"
-                style={`color: ${getCostColor(resourceId)}`}
-              >
+              <Colored className="truncate" id={resourceId} >
                 {itemName(resourceId)}
-              </span>
+              </Colored>
 
               <Tooltip.Root>
                 <Tooltip.Trigger>

@@ -3,6 +3,7 @@ import type { Cost } from '$lib/data/types';
 import { itemName } from '$lib/utils';
 import * as Field from '$lib/components/ui/field/index.js';
 import { Input } from '$lib/components/ui/input/index.js';
+import Colored from './Colored.svelte';
 
 interface Props {
   resource: Cost;
@@ -39,6 +40,8 @@ const parseInput = () => {
 </script>
 
 <Field.Field>
-  <Field.Label>{itemName(resource.resourceId)}</Field.Label>
+  <Colored id={resource.resourceId}>
+    <Field.Label>{itemName(resource.resourceId)}</Field.Label>
+  </Colored>
   <Input bind:value={inputValue} onfocusout={parseInput} />
 </Field.Field>

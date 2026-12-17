@@ -121,7 +121,7 @@ const handleOpenToggle = () => {
           <div class="space-y-1">
             {#each Object.entries(totalCost) as cost}
               <p class="text-sm">
-              {cost[1]} {itemName(cost[0])}
+                {cost[1]} {itemName(cost[0])}
               </p>
             {/each}
           </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { settingsStore } from '$lib/stores/UserSettings';
 import { getChecklistContext } from '$lib/context/checklist';
-import { getCostColor, itemName } from '$lib/utils';
+import { itemName } from '$lib/utils';
 import BlockTitleArea from './BlockTitleArea.svelte';
 import InputWithButtons from './molecules/InputWithButtons.svelte';
 import { Button } from '$lib/components/ui/button/index.js';
@@ -9,6 +9,7 @@ import * as Card from '$lib/components/ui/card/index.js';
 import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 import * as Checkbox from '$lib/components/ui/checkbox/index.js';
 import type { PageSection } from '$lib/data/types';
+import Colored from './molecules/Colored.svelte';
 
 type Props = {
   section: PageSection;
@@ -104,12 +105,9 @@ let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
                         <Tooltip.Trigger>
                           <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                             {#each sectionItem.cost.filter(cost => cost.resourceId !== 'pathos-clamp') as cost}
-                              <span
-                                class="text-xs tabular-nums"
-                                style={`color: ${getCostColor(cost.resourceId)}`}
-                              >
+                              <Colored className="text-xs tabular-nums" id={cost.resourceId}>
                                 {cost.quantity.toLocaleString()}
-                              </span>
+                              </Colored>
                             {/each}
                           </div>
                         </Tooltip.Trigger>
@@ -117,10 +115,7 @@ let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
                         <Tooltip.Content>
                           <div class="space-y-1">
                             {#each sectionItem.cost as cost}
-                              <p
-                                class="text-sm"
-                                style={`color: ${getCostColor(cost.resourceId)}`}
-                              >
+                              <p class="text-sm">
                                 {itemName(cost.resourceId)}
                                 {cost.quantity.toLocaleString()}
                               </p>

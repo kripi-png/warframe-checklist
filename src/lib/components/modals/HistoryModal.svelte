@@ -1,37 +1,38 @@
 <script lang="ts">
-  import type { WarframeStore } from '$lib/stores/createWarframeStore';
-  import HistoryEntryForm from '../molecules/HistoryEntryForm.svelte';
-  import type { Cost } from '$lib/data/types';
-  import { getCostSpan, secondsToMinutes } from '$lib/utils';
+import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import HistoryEntryForm from '../molecules/HistoryEntryForm.svelte';
+import type { Cost } from '$lib/data/types';
+import { itemName, secondsToMinutes } from '$lib/utils';
 
-  import * as Dialog from '$lib/components/ui/dialog/index.js';
-  import { Button } from '$lib/components/ui/button/index.js';
-  import { Separator } from '$lib/components/ui/separator/index.js';
-  import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+import * as Dialog from '$lib/components/ui/dialog/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
+import { Separator } from '$lib/components/ui/separator/index.js';
+import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+import Colored from '../molecules/Colored.svelte';
 
-  type Props = {
-    open: boolean;
-    store: WarframeStore;
-  };
+type Props = {
+  open: boolean;
+  store: WarframeStore;
+};
 
-  let { open = $bindable(), store }: Props = $props();
+let { open = $bindable(), store }: Props = $props();
 
-  const removeRun = (id: string) => {
-    store.removeHistory(id);
-  };
+const removeRun = (id: string) => {
+  store.removeHistory(id);
+};
 
-  const calculateAverages = (duration: number, rewards: Cost[]): Cost[] => {
-    return rewards.map((cost) => ({
-      resourceId: cost.resourceId,
-      quantity: cost.quantity / (duration / 60),
-    }));
-  };
+const calculateAverages = (duration: number, rewards: Cost[]): Cost[] => {
+  return rewards.map((cost) => ({
+    resourceId: cost.resourceId,
+    quantity: cost.quantity / (duration / 60),
+  }));
+};
 
-  const resourceIds = $derived(
-    store.data.id === 'incarnon_adapters'
-      ? ['pathos-clamp']
-      : store.balance.map((cost) => cost.resourceId),
-  );
+const resourceIds = $derived(
+  store.data.id === 'incarnon_adapters'
+    ? ['pathos-clamp']
+    : store.balance.map((cost) => cost.resourceId),
+);
 </script>
 
 <Dialog.Root bind:open>
@@ -59,15 +60,11 @@
           <div class="space-y-3 pr-4">
             {#each store.history as historyEntry (historyEntry.id)}
               {@const duration = historyEntry.duration}
-              {@const rewards = historyEntry.rewards
-                .map(reward => getCostSpan(reward))
-                .join(' / ')}
+              {@const rewards = historyEntry.rewards}
               {@const average = calculateAverages(
                 duration,
                 historyEntry.rewards
-              )
-                .map(reward => getCostSpan(reward))
-                .join(' / ')}
+              )}
 
               <div class="space-y-2 rounded-md border p-3">
                 <div class="flex items-center justify-between gap-3">
@@ -91,8 +88,12 @@
                     <p class="mb-1 text-xs font-medium text-muted-foreground">
                       Rewards
                     </p>
-                    <div class="text-sm">
-                      {@html rewards}
+                    <div class="text-sm flex gap-2">
+                      {#each rewards as reward}
+                        <Colored className="truncate" id={reward.resourceId} >
+                          {reward.quantity}
+                        </Colored>
+                      {/each}
                     </div>
                   </div>
 
@@ -100,8 +101,12 @@
                     <p class="mb-1 text-xs font-medium text-muted-foreground">
                       Average / minute
                     </p>
-                    <div class="text-sm">
-                      {@html average}
+                    <div class="text-sm flex gap-2">
+                      {#each average as reward}
+                        <Colored className="truncate" id={reward.resourceId} >
+                          {reward.quantity}
+                        </Colored>
+                      {/each}
                     </div>
                   </div>
                 </div>
