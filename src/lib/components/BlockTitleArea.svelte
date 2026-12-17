@@ -3,7 +3,7 @@ import ChevronUp from '@lucide/svelte/icons/chevron-up';
 import ChevronDown from '@lucide/svelte/icons/chevron-down';
 import { settingsStore } from '$lib/stores/UserSettings';
 import { getChecklistContext } from '$lib/context/checklist';
-import { getCostSpan, getRotationStartDate } from '$lib/utils';
+import { getRotationStartDate, itemName } from '$lib/utils';
 import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 import { Progress } from '$lib/components/ui/progress/index.js';
 import { Button } from '$lib/components/ui/button/index.js';
@@ -121,10 +121,7 @@ const handleOpenToggle = () => {
           <div class="space-y-1">
             {#each Object.entries(totalCost) as cost}
               <p class="text-sm">
-                {@html getCostSpan(
-                  { resourceId: cost[0], quantity: cost[1] },
-                  true
-                )}
+              {cost[1]} {itemName(cost[0])}
               </p>
             {/each}
           </div>
