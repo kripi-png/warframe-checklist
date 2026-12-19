@@ -1,5 +1,6 @@
 <script lang="ts">
 import '../app.css';
+import { page } from '$app/state';
 import favicon from '#lib/assets/favicon.svg';
 import { initLayout } from '#lib/layout.svelte.ts';
 import { setLocale } from '../paraglide/runtime';
@@ -12,6 +13,8 @@ let { children } = $props();
 const slots = initLayout();
 
 setLocale(settingsStore.getSetting('language') ?? 'en');
+
+let sidebarOpen = $derived(page.url.pathname !== '/');
 </script>
 
 <svelte:head>
@@ -19,7 +22,7 @@ setLocale(settingsStore.getSetting('language') ?? 'en');
   <title>Checklist - Frontpage</title>
 </svelte:head>
 
-<Sidebar.Provider>
+<Sidebar.Provider open={sidebarOpen}>
   {#if slots.custom}
     {@render slots.custom()}
   {:else}
