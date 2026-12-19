@@ -7,6 +7,7 @@ import { setLocale } from '../paraglide/runtime';
 import { settingsStore } from '#lib/stores/UserSettings.ts';
 import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+import Placeholder from '#lib/components/molecules/Placeholder.svelte';
 
 let { children } = $props();
 const slots = initLayout();
@@ -22,6 +23,16 @@ setLocale(settingsStore.getSetting('language') ?? 'en');
 <Sidebar.Provider>
   {#if slots.custom}
     {@render slots.custom()}
+  {:else}
+    <Sidebar.Root>
+      <Sidebar.Footer>
+        <Sidebar.Menu>
+          <Sidebar.MenuItem>
+            <Placeholder count={10} />
+          </Sidebar.MenuItem>
+        </Sidebar.Menu>
+      </Sidebar.Footer>
+    </Sidebar.Root>
   {/if}
   <main class="w-full ml-2 bg-background">
     <Sidebar.Trigger />
