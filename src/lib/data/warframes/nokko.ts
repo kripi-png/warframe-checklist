@@ -163,35 +163,19 @@ const nurserySection: PageSection = {
   name: 'Nursery',
   items: [
     {
+      itemId: 'assorted-flowers-blue-and-white',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'assorted-flowers-red-and-white',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'autumn-tuvul-sapling',
+      cost: fergolyte(10),
+    },
+    {
       itemId: 'autumnal-bonsai',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'lanceleaf-plant',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'monstera-plant',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'mushroom-clump',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'yellow-daisy-cluster',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'rho-plant',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'filter-flower',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'grossa-fern',
       cost: fergolyte(10),
     },
     {
@@ -199,63 +183,11 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'mocfi-fern',
+      itemId: 'boxwood-hedge-1-1m',
       cost: fergolyte(10),
     },
     {
-      itemId: 'sunlight-dragonlily-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'moonlight-dragonlily-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'ruks-claw-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'moonlight-threshcone-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'sunlight-threshcone-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'moonlight-jadeleaf-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'sunlight-jadeleaf-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'silver-lady-fern',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'fern-healthy',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'fern-brown',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'boxwood-hedge-1x1m',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'infested-flower-single',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'infested-flower-pair',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'croton-plant-green-single',
+      itemId: 'bush-cluster-dense',
       cost: fergolyte(10),
     },
     {
@@ -263,7 +195,7 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'croton-plant-yellow-single',
+      itemId: 'croton-plant-green-single',
       cost: fergolyte(10),
     },
     {
@@ -271,15 +203,19 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'palm-shrum-small',
+      itemId: 'croton-plant-yellow-single',
       cost: fergolyte(10),
     },
     {
-      itemId: 'palm-shrum-medium',
+      itemId: 'dusklight-sarracenia-decoration',
       cost: fergolyte(10),
     },
     {
-      itemId: 'ficus-tree-single',
+      itemId: 'fern-brown',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'fern-healthy',
       cost: fergolyte(10),
     },
     {
@@ -287,39 +223,24 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'hanging-ivy-narrow',
+      itemId: 'ficus-tree-single',
       cost: fergolyte(10),
     },
     {
-      itemId: 'hanging-ivy-wide',
+      itemId: 'filter-flower',
       cost: fergolyte(10),
     },
     {
-      itemId: 'ivy-tendrils',
+      itemId: 'frostleaf-decoration',
       cost: fergolyte(10),
     },
+
     {
-      itemId: 'ivy-vine',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'ivy-patch',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'vestan-moss-decoration',
+      itemId: 'geisang-reeds',
       cost: fergolyte(10),
     },
     {
       itemId: 'ghost-bush-sickly',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'orokin-bush-small',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'geisang-reeds',
       cost: fergolyte(10),
     },
     {
@@ -331,35 +252,7 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'vallis-fern',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'vallis-mushrooms-small-group',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'bush-cluster-dense',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'autumn-tuvul-sapling',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'dusklight-sarracenia-decoration',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'frostleaf-decoration',
-      cost: fergolyte(10),
-    },
-    {
       itemId: 'grass-tuft-short',
-      cost: fergolyte(10),
-    },
-    {
-      itemId: 'lunar-pitcher-decoration',
       cost: fergolyte(10),
     },
     {
@@ -367,11 +260,91 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'planter-small-wood',
+      itemId: 'grossa-fern',
       cost: fergolyte(10),
     },
     {
-      itemId: 'planter-box-foliage-small',
+      itemId: 'hanging-flowerpot-narrow',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'hanging-flowerpot-wide',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'hanging-ivy-narrow',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'hanging-ivy-wide',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'infested-flower-pair',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'infested-flower-single',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'ivy-patch',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'ivy-tendrils',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'ivy-vine',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'lanceleaf-plant',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'lunar-pitcher-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'mocfi-fern',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'monstera-plant',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'moonlight-dragonlily-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'moonlight-jadeleaf-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'moonlight-threshcone-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'mushroom-clump',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'orokin-bush-small',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'palm-shrub-medium',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'palm-shrub-small',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'planter-clay',
       cost: fergolyte(10),
     },
     {
@@ -383,23 +356,51 @@ const nurserySection: PageSection = {
       cost: fergolyte(10),
     },
     {
-      itemId: 'hanging-flowerpot-wide',
+      itemId: 'planter-small-wood',
       cost: fergolyte(10),
     },
     {
-      itemId: 'assorted-flowers-red-and-white',
+      itemId: 'planter-box-foliage-small',
       cost: fergolyte(10),
     },
     {
-      itemId: 'assorted-flowers-blue-and-white',
+      itemId: 'rho-plant',
       cost: fergolyte(10),
     },
     {
-      itemId: 'hanging-flowerpot-narrow',
+      itemId: 'ruks-claw-decoration',
       cost: fergolyte(10),
     },
     {
-      itemId: 'planter-clay',
+      itemId: 'silver-lady-fern',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'sunlight-dragonlily-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'sunlight-jadeleaf-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'sunlight-threshcone-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'vallis-fern',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'vallis-mushrooms-small-group',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'vestan-moss-decoration',
+      cost: fergolyte(10),
+    },
+    {
+      itemId: 'yellow-daisy-cluster',
       cost: fergolyte(10),
     },
   ],

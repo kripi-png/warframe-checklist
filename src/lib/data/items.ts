@@ -616,7 +616,7 @@ export const nokkoItems: Item[] = [
     type: 'other',
   },
   {
-    id: 'boxwood-hedge1x1m',
+    id: 'boxwood-hedge-1-1m',
     type: 'other',
   },
   {
@@ -644,11 +644,11 @@ export const nokkoItems: Item[] = [
     type: 'other',
   },
   {
-    id: 'palm-shrum-small',
+    id: 'palm-shrub-small',
     type: 'other',
   },
   {
-    id: 'palm-shrum-medium',
+    id: 'palm-shrub-medium',
     type: 'other',
   },
   {
