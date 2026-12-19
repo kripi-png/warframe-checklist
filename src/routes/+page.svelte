@@ -7,6 +7,7 @@ import { WarframeStores } from '$lib/stores/WarframeStores';
 import { FactionStores } from '$lib/stores/FactionStores';
 import { onMount } from 'svelte';
 import CircularProgress from '$lib/components/molecules/CircularProgress.svelte';
+import { settingsStore } from '$lib/stores/UserSettings';
 
 layout({});
 
@@ -46,6 +47,10 @@ onMount(() => {
   hydrated = true;
 });
 
+const includeHelminth = $derived(
+  settingsStore.getSetting('includeHelminthSacrifice') ?? true,
+);
+
 function getProgress(path: string) {
   const store = stores[path];
   if (!store) return 0;
@@ -60,7 +65,7 @@ function getProgress(path: string) {
   let acquired = 0;
 
   for (const id of itemIds) {
-    const required = store.getRequiredToComplete(id, false);
+    const required = store.getRequiredToComplete(id, includeHelminth);
     total += required;
     acquired += Math.min(store.getAcquired(id), required);
   }
