@@ -13,14 +13,6 @@ const follieSection: PageSection = {
 
   items: [
     {
-      itemId: 'arcane-foo',
-      cost: atramentum(10),
-    },
-    {
-      itemId: 'arcane-bar',
-      cost: atramentum(10),
-    },
-    {
       itemId: 'follie-blueprint',
       cost: atramentum(1200),
     },

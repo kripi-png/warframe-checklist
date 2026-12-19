@@ -22,22 +22,24 @@ pnpm run dev
 
 ### TODO
 
-- Features
-  - tooltip functionality (notes for parts, custom resources for Honoria)
-  - wiki links (maybe ctrl-click)
+#### Features
+- tooltip functionality (notes for parts, custom resources for Honoria)
+  - hunhow's honoria section
 
-- Factions:
-  - the quills
-  - ostron
-  - solaris united
-  - vox solaris
-  - ventkids
-  - entrati
-  - necraloid
-  - the hex
-  - the holdfasts
-  - cavia
-  - kahl's garrison
-  - nightcap
-  - operational supply
-  - nightwave wares
+- wiki links (maybe ctrl-click)
+
+#### Factions:
+- the quills
+- ostron
+- solaris united
+- vox solaris
+- ventkids
+- entrati
+- necraloid
+- the hex
+- the holdfasts
+- cavia
+- kahl's garrison
+- nightcap
+- operational supply
+- nightwave wares
