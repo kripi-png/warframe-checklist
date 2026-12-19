@@ -3,6 +3,10 @@ import { layout } from '$lib/layout.svelte';
 
 import * as Card from '$lib/components/ui/card/index.js';
 import { Separator } from '$lib/components/ui/separator/index.js';
+import { WarframeStores } from '$lib/stores/WarframeStores';
+import { FactionStores } from '$lib/stores/FactionStores';
+import { onMount } from 'svelte';
+import CircularProgress from '$lib/components/molecules/CircularProgress.svelte';
 
 layout({});
 
@@ -31,6 +35,38 @@ const factionLinks = [
 const miscellaneousLinks = [
   ['incarnon-adapters', 'Incarnon Adapters'],
 ] as const;
+
+let hydrated = $state(false);
+const stores = {
+  ...WarframeStores,
+  ...FactionStores,
+};
+
+onMount(() => {
+  hydrated = true;
+});
+
+function getProgress(path: string) {
+  const store = stores[path];
+  if (!store) return 0;
+
+  const itemIds = new Set(
+    store.data.sections.flatMap((section) =>
+      section.items.map((item) => item.itemId),
+    ),
+  );
+
+  let total = 0;
+  let acquired = 0;
+
+  for (const id of itemIds) {
+    const required = store.getRequiredToComplete(id, false);
+    total += required;
+    acquired += Math.min(store.getAcquired(id), required);
+  }
+
+  return total ? Math.round((acquired / total) * 100) : 0;
+}
 </script>
 
 <div class="mx-auto max-w-5xl space-y-8">
@@ -97,9 +133,13 @@ const miscellaneousLinks = [
       {#each warframeLinks as [path, name]}
         <a
           href={`/wf/${path}`}
-          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
+          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground flex justify-between"
         >
-          {name}
+          <span>{name}</span>
+
+          {#if hydrated}
+            <CircularProgress value={getProgress(path)} />
+          {/if}
         </a>
       {/each}
     </div>
@@ -112,9 +152,13 @@ const miscellaneousLinks = [
       {#each factionLinks as [path, name]}
         <a
           href={`/wf/${path}`}
-          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
+          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground flex justify-between"
         >
-          {name}
+          <span>{name}</span>
+
+          {#if hydrated}
+            <CircularProgress value={getProgress(path)} />
+          {/if}
         </a>
       {/each}
     </div>
@@ -127,9 +171,13 @@ const miscellaneousLinks = [
       {#each miscellaneousLinks as [path, name]}
         <a
           href={`/wf/${path}`}
-          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground"
+          class="rounded-lg border bg-card px-3 py-3 text-sm font-medium transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground flex justify-between"
         >
-          {name}
+          <span>{name}</span>
+
+          {#if hydrated}
+            <CircularProgress value={getProgress(path)} />
+          {/if}
         </a>
       {/each}
     </div>
