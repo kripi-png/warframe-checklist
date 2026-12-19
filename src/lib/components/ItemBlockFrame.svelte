@@ -8,7 +8,7 @@ let { children }: { children: import('svelte').Snippet } = $props();
 
 let element: HTMLDivElement;
 let width = $state(1);
-let height = $state(1);
+let height = $state(0);
 
 $effect(() => {
   const observer = new ResizeObserver(([entry]) => {
