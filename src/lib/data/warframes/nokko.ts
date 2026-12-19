@@ -104,20 +104,28 @@ const miscSection: PageSection = {
   name: 'Misc',
   items: [
     {
-      itemId: 'rizoma-ephemera',
-      cost: fergolyte(150),
-    },
-    {
       itemId: 'ayatan-chattraka-sculpture',
       cost: fergolyte(75),
     },
     {
-      itemId: 'roots-n-fruits',
-      cost: fergolyte(25),
+      itemId: 'deepmines-caves-scene',
+      cost: fergolyte(60),
     },
     {
-      itemId: 'roots-n-fruits-poster',
-      cost: fergolyte(25),
+      itemId: 'deepmines-forward-base-scene',
+      cost: fergolyte(60),
+    },
+    {
+      itemId: 'deepmines-lab-scene',
+      cost: fergolyte(60),
+    },
+    {
+      itemId: 'deepmine-nutrient-plant-scene',
+      cost: fergolyte(60),
+    },
+    {
+      itemId: 'deepmines-scene',
+      cost: fergolyte(60),
     },
     {
       itemId: 'onemind',
@@ -128,32 +136,24 @@ const miscSection: PageSection = {
       cost: fergolyte(25),
     },
     {
+      itemId: 'rizoma-ephemera',
+      cost: fergolyte(150),
+    },
+    {
+      itemId: 'roots-n-fruits',
+      cost: fergolyte(25),
+    },
+    {
+      itemId: 'roots-n-fruits-poster',
+      cost: fergolyte(25),
+    },
+    {
       itemId: 'shooms',
       cost: fergolyte(25),
     },
     {
       itemId: 'shooms-poster',
       cost: fergolyte(25),
-    },
-    {
-      itemId: 'deepmines-caves-scene',
-      cost: fergolyte(60),
-    },
-    {
-      itemId: 'deepmines-scene',
-      cost: fergolyte(60),
-    },
-    {
-      itemId: 'deepmines-lab-scene',
-      cost: fergolyte(60),
-    },
-    {
-      itemId: 'deepmines-forward-base-scene',
-      cost: fergolyte(60),
-    },
-    {
-      itemId: 'deepmine-nutrient-plant-scene',
-      cost: fergolyte(60),
     },
   ],
 };
