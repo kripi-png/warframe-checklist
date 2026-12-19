@@ -37,7 +37,6 @@ const otherSection: PageSection = {
     { itemId: 'dantes-retreat-scene', cost: vesselCapillaries(100) },
     { itemId: 'the-abandoned-vessel', cost: vesselCapillaries(100) },
     { itemId: 'sanctum-simulacrum', cost: vesselCapillaries(75) },
-    { itemId: 'the-learned-honoria', cost: vesselCapillaries(150) },
   ],
 };
 

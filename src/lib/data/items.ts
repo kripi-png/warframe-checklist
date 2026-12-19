@@ -133,7 +133,6 @@ export const danteItems: Item[] = [
   { id: 'dantes-retreat-scene', type: 'other' },
   { id: 'the-abandoned-vessel', type: 'other' },
   { id: 'sanctum-simulacrum', type: 'other' },
-  { id: 'the-learned-honoria', type: 'other' },
 ];
 
 export const urielItems: Item[] = [
