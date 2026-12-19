@@ -1,24 +1,29 @@
 <script lang="ts">
-import Tooltip, { Wrapper } from '@smui/tooltip';
-import DataTable, { Head, Body, Row, Cell, Label } from '@smui/data-table';
-import ItemControls from './molecules/ItemControls.svelte';
-import InputWithButtons from './molecules/InputWithButtons.svelte';
-import { getChecklistContext } from '$lib/context/checklist';
-import type { PageSection } from '$lib/data/types';
-import BlockTitleArea from './BlockTitleArea.svelte';
-import { getCostColor, itemName } from '$lib/utils';
 import { settingsStore } from '$lib/stores/UserSettings';
+import { getChecklistContext } from '$lib/context/checklist';
+import { itemName } from '$lib/utils';
+import BlockTitleArea from './BlockTitleArea.svelte';
+import InputWithButtons from './molecules/InputWithButtons.svelte';
+import { Button } from '$lib/components/ui/button/index.js';
+import * as Card from '$lib/components/ui/card/index.js';
+import * as Tooltip from '$lib/components/ui/tooltip/index.js';
+import * as Checkbox from '$lib/components/ui/checkbox/index.js';
+import type { PageSection } from '$lib/data/types';
+import Colored from './molecules/Colored.svelte';
 
-const checklist = getChecklistContext();
 type Props = {
   section: PageSection;
   rotation: number | null;
 };
+
 let { section, rotation }: Props = $props();
+
+const checklist = getChecklistContext();
 
 const includeHelminthSacrifice = $derived(
   settingsStore.getSetting('includeHelminthSacrifice') as boolean,
 );
+
 const hideCompleted = $derived(
   settingsStore.getSetting('hideCompleted') as boolean,
 );
@@ -32,98 +37,135 @@ let completedCount = $derived(
 const isCompleted = $derived(
   hideCompleted && completedCount === section.items.length,
 );
+
 let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
 </script>
 
-<div class="checklist">
-  <BlockTitleArea bind:isOpen={isOpen} {section} {completedCount} {rotation} />
+<Card.Root class="gap-0 overflow-hidden rounded-lg py-0 shadow-none">
+  <Card.Header class="px-2 pb-2 pt-2">
+    <BlockTitleArea
+      bind:isOpen
+      {section}
+      {completedCount}
+      {rotation}
+    />
+  </Card.Header>
+
   {#if isOpen}
-    <DataTable
-      table$aria-label={`List for ${section.name} items`}
-      style="width: 100%;"
-    >
-      <Head>
-        <Row>
-          <Cell columnId="name">
-            <Label>Name</Label>
-          </Cell>
-          <Cell columnId="isCompleted"></Cell>
-          <Cell columnId="price">
-            <Label>Price</Label>
-          </Cell>
-          <Cell columnId="actions">
-            <div class="w-full text-center">
-              <Label>Actions</Label>
-            </div>
-          </Cell>
-        </Row>
-      </Head>
-      <Body>
+    <Card.Content class="px-2 pb-3 pt-0">
+      <div class="divide-y">
         {#each section.items as sectionItem, i (sectionItem.itemId + '_' + i)}
           {@const item = checklist.getItem(sectionItem.itemId)}
+
           {#if item}
             {@const canAfford = checklist.canAfford(sectionItem.itemId)}
-				    {@const isCompleted = checklist.isCompleted(sectionItem.itemId, includeHelminthSacrifice)}
-            {@const requiredToComplete = checklist.getRequiredToComplete(sectionItem.itemId, includeHelminthSacrifice)}
-            <!-- if hideCompleted === true and item is completed, hide it from the list -->
-            <Row style={`display: ${settingsStore.getSetting('hideCompleted') && isCompleted ? 'none' : 'table-row'};`}>
-              <!-- NAME & COUNT -->
-              <Cell>
-                {#if requiredToComplete > 1}
-                  <span>{requiredToComplete}x</span>
-                {/if}
-                {itemName(sectionItem.itemId)}
-              </Cell>
-              <!-- IS COMPLETED -->
-              <Cell>
-                {#if isCompleted}
-                  <button style="cursor: pointer;" onclick={() => checklist.setAcquired(item.id, 0)}>✔️</button>
-                {:else}
-                  <button style="cursor: pointer;" onclick={() => checklist.setAcquired(item.id, requiredToComplete)}>❌</button>
-                {/if}
-              </Cell>
-              <!-- PRICE -->
-              <Cell>
-                <Wrapper>
-                  <div class="flex w-full justify-between items-center">
-                    {#each sectionItem.cost?.filter(cost => cost.resourceId !== 'pathos-clamp') as cost}
-                      <span style={`color: ${getCostColor(cost.resourceId)};`}>{cost.quantity}</span>
-                    {/each}
-                  </div>
-                  <Tooltip xPos="center" yPos="above">
-                    <Label class="text-lg">{sectionItem.cost?.map((cost) => `${itemName(cost.resourceId)} ${cost.quantity}`).join(", ")}</Label>
-                  </Tooltip>
-                </Wrapper>
-              </Cell>
-              <!-- ACTIONS -->
-              <Cell>
-                <div class="flex flex-wrap justify-center">
-                  {#if requiredToComplete > 1}
-                    <InputWithButtons
-                      value={checklist.getAcquired(item.id)}
-                      min={0}
-    	      					onChange={(value: number) => {
-       			            checklist.setAcquired(item.id, value);
-     	        				}}
-     	         			/>
-                  {/if}
-                  <ItemControls
-                    canAfford={canAfford}
-                    isCompleted={isCompleted}
-                    isDrop={item.isDrop ?? false}
-                    buyClicked={() => {
-                      checklist.purchase(item.id);
-                    }}
-                    dropClicked={() => {
-                      checklist.addAcquired(item.id, 1);
+            {@const isItemCompleted = checklist.isCompleted(
+              sectionItem.itemId,
+              includeHelminthSacrifice
+            )}
+            {@const requiredToComplete = checklist.getRequiredToComplete(
+              sectionItem.itemId,
+              includeHelminthSacrifice
+            )}
+            {@const acquired = checklist.getAcquired(item.id)}
+
+            {#if !(hideCompleted && isItemCompleted)}
+              {@const canPurchase = canAfford && !isItemCompleted}
+
+              <div class="grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <!-- ITEM NAME AND COMPLETION -->
+                <div class="flex min-w-0 items-center gap-2">
+                  <Checkbox.Root
+                    checked={isItemCompleted}
+                    aria-label={`Mark ${itemName(sectionItem.itemId)} as completed`}
+                    onCheckedChange={(checked) => {
+                      checklist.setAcquired(
+                        item.id,
+                        checked ? requiredToComplete : 0
+                      );
                     }}
                   />
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1 font-medium">
+                      {#if requiredToComplete > 1}
+                        <span class="shrink-0 text-muted-foreground tabular-nums">
+                          {requiredToComplete}x
+                        </span>
+                      {/if}
+
+                      <span class="text-wrap">
+                        {itemName(sectionItem.itemId)}
+                      </span>
+                    </div>
+
+                    <!-- RESOURCE COST -->
+                    {#if sectionItem.cost?.length}
+                      <Tooltip.Root>
+                        <Tooltip.Trigger>
+                          <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            {#each sectionItem.cost.filter(cost => cost.resourceId !== 'pathos-clamp') as cost}
+                              <Colored className="text-xs tabular-nums" id={cost.resourceId}>
+                                {cost.quantity.toLocaleString()}
+                              </Colored>
+                            {/each}
+                          </div>
+                        </Tooltip.Trigger>
+
+                        <Tooltip.Content>
+                          <div class="space-y-1">
+                            {#each sectionItem.cost as cost}
+                              <p class="text-sm">
+                                {itemName(cost.resourceId)}
+                                {cost.quantity.toLocaleString()}
+                              </p>
+                            {/each}
+                          </div>
+                        </Tooltip.Content>
+                      </Tooltip.Root>
+                    {/if}
+                  </div>
                 </div>
-              </Cell>
-            </Row>
+
+                <!-- QUANTITY AND ACTIONS -->
+                <div class="flex w-32 shrink-0 flex-wrap items-center justify-around gap-2">
+                  {#if requiredToComplete > 1}
+                    <InputWithButtons
+                      value={acquired}
+                      min={0}
+                      onChange={(value: number) => {
+                        checklist.setAcquired(item.id, value);
+                      }}
+                    />
+                  {/if}
+
+                  <Button
+                    variant="default"
+                    onclick={() => {
+                      checklist.purchase(item.id);
+                    }}
+                    disabled={!canPurchase}
+                  >
+                    Buy
+                  </Button>
+
+                  {#if item.isDrop}
+                    <Button
+                      variant="default"
+                      onclick={() => {
+                        checklist.addAcquired(item.id, 1);
+                      }}
+                      disabled={isItemCompleted}
+                    >
+                      Drop
+                    </Button>
+                  {/if}
+                </div>
+              </div>
+            {/if}
           {/if}
         {/each}
-      </Body>
-    </DataTable>
+      </div>
+    </Card.Content>
   {/if}
-</div>
+</Card.Root>

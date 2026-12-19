@@ -1,11 +1,12 @@
 <script lang="ts">
-import Dialog, { Title, Content, Actions } from '@smui/dialog';
-import Button from '@smui/button';
-import Switch from '@smui/switch';
-import FormField from '@smui/form-field';
 import { settingsStore } from '$lib/stores/UserSettings';
 import { itemName } from '$lib/utils';
-import Textfield from '@smui/textfield';
+
+import * as Dialog from '$lib/components/ui/dialog/index.js';
+import * as Switch from '$lib/components/ui/switch/index.js';
+import { Input } from '$lib/components/ui/input/index.js';
+import { Label } from '$lib/components/ui/label/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
 
 type Props = {
   open: boolean;
@@ -33,45 +34,55 @@ const settings: LocalSettings = $derived(
 );
 </script>
 
-<Dialog
-  bind:open
-  aria-labelledby="buttons-title"
-  aria-describedby="buttons-content"
-  autoStackButtons={false}
->
-  <Title id="form-title">User Settings</Title>
-  <Content id="form-content">
+<Dialog.Root bind:open>
+  <Dialog.Content class="sm:max-w-md">
+    <Dialog.Header>
+      <Dialog.Title>User Settings</Dialog.Title>
+      <Dialog.Description>
+        Customize your checklist preferences.
+      </Dialog.Description>
+    </Dialog.Header>
 
-    {#each settingKeys as settingKey}
-      {@const value = settings[settingKey]}
-      <div>
-        {#if typeof value === "boolean"}
-          <FormField>
-            <Switch {value} onSMUISwitchChange={() => settingsStore.setSetting(settingKey, !value)} />
-            {#snippet label()}
-              <span>{itemName(settingKey)}</span>
-            {/snippet}
-          </FormField>
-        {:else if typeof value === "number"}
-          <FormField>
-            <Textfield
-              type="number"
-              {value}
-              onchange={(e) => settingsStore.setSetting(
-                settingKey,
-                Number((e.target as HTMLInputElement).value)
-              )}
+    <div class="space-y-5 py-2">
+      {#each settingKeys as settingKey}
+        {@const value = settings[settingKey]}
+
+        <div class="flex items-center justify-between gap-4">
+          <Label for={`setting-${settingKey}`}>
+            {itemName(settingKey)}
+          </Label>
+
+          {#if typeof value === 'boolean'}
+            <Switch.Root
+              id={`setting-${settingKey}`}
+              checked={value}
+              onCheckedChange={(checked) => {
+                settingsStore.setSetting(settingKey, checked);
+              }}
             />
-            {#snippet label()}
-              <span>{itemName(settingKey)}</span>
-            {/snippet}
-          </FormField>
-        {/if}
-      </div>
-    {/each}
-  </Content>
+          {:else if typeof value === 'number'}
+            <Input
+              id={`setting-${settingKey}`}
+              type="number"
+              min={0}
+              value={value}
+              class="w-24 text-right tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              onchange={(e) => {
+                settingsStore.setSetting(
+                  settingKey,
+                  Number(e.currentTarget.value)
+                );
+              }}
+            />
+          {/if}
+        </div>
+      {/each}
+    </div>
 
-  <Actions>
-    <Button>Close</Button>
-  </Actions>
-</Dialog>
+    <Dialog.Footer>
+      <Dialog.Close>
+        <Button variant="outline">Close</Button>
+      </Dialog.Close>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>

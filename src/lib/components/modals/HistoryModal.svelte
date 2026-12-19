@@ -1,11 +1,14 @@
 <script lang="ts">
-import Dialog, { Title, Content, Actions } from '@smui/dialog';
-import Button from '@smui/button';
 import type { WarframeStore } from '$lib/stores/createWarframeStore';
 import HistoryEntryForm from '../molecules/HistoryEntryForm.svelte';
 import type { Cost } from '$lib/data/types';
-import DataTable, { Body, Cell, Head, Row } from '@smui/data-table';
-import { getCostSpan, secondsToMinutes } from '$lib/utils';
+import { itemName, secondsToMinutes } from '$lib/utils';
+
+import * as Dialog from '$lib/components/ui/dialog/index.js';
+import { Button } from '$lib/components/ui/button/index.js';
+import { Separator } from '$lib/components/ui/separator/index.js';
+import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+import Colored from '../molecules/Colored.svelte';
 
 type Props = {
   open: boolean;
@@ -32,52 +35,96 @@ const resourceIds = $derived(
 );
 </script>
 
-<Dialog
-  bind:open
-  aria-labelledby="buttons-title"
-  aria-describedby="buttons-content"
-  autoStackButtons={false}
->
-  <Title id="form-title">Add Run</Title>
-  <Content id="form-content">
-    Add results of past runs to calculate average rewards over time as well as an estimation of total duration and required runs.
+<Dialog.Root bind:open>
+  <Dialog.Content class="flex max-h-[85vh] flex-col overflow-hidden sm:max-w-3xl">
+    <Dialog.Header>
+      <Dialog.Title>Add Run</Dialog.Title>
+      <Dialog.Description>
+        Add results of past runs to calculate average rewards over time,
+        as well as estimates of total duration and required runs.
+      </Dialog.Description>
+    </Dialog.Header>
 
     <HistoryEntryForm
       store={store}
       costResourceIds={resourceIds}
     />
-  </Content>
 
-  <Title id="history-title">Run History (last 20)</Title>
-  <Content>
-    <DataTable>
-      <Head>
-        <Row>
-          <Cell>Duration</Cell>
-          <Cell>Rewards</Cell>
-          <Cell>Average / minute</Cell>
-          <Cell>Remove</Cell>
-        </Row>
-      </Head>
-      <Body>
-        {#each store.history as historyEntry}
-          {@const duration = historyEntry.duration}
-          {@const rewards = historyEntry.rewards.map(reward => getCostSpan(reward)).join(' / ')}
-          {@const average = calculateAverages(duration, historyEntry.rewards).map(reward => getCostSpan(reward)).join(' / ')}
-          <Row>
-            <Cell>{secondsToMinutes(duration)}</Cell>
-            <Cell>{@html rewards}</Cell>
-            <Cell>{@html average}</Cell>
-            <Cell>
-              <Button onclick={()=>removeRun(historyEntry.id)}>X</Button>
-            </Cell>
-          </Row>
-        {/each}
-      </Body>
-    </DataTable>
-  </Content>
+    <Separator />
 
-  <Actions>
-    <Button>Close</Button>
-  </Actions>
-</Dialog>
+    <div class="space-y-3">
+      <h3 class="font-semibold">Run History (last 20)</h3>
+
+      {#if store.history.length > 0}
+        <ScrollArea class="max-h-[40vh]">
+          <div class="space-y-3 pr-4">
+            {#each store.history as historyEntry (historyEntry.id)}
+              {@const duration = historyEntry.duration}
+              {@const rewards = historyEntry.rewards}
+              {@const average = calculateAverages(
+                duration,
+                historyEntry.rewards
+              )}
+
+              <div class="space-y-2 rounded-md border p-3">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="font-medium tabular-nums">
+                    {secondsToMinutes(duration)}
+                  </span>
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    class="text-destructive hover:text-destructive"
+                    onclick={() => removeRun(historyEntry.id)}
+                    aria-label="Remove run"
+                  >
+                    Remove
+                  </Button>
+                </div>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                  <div class="min-w-0">
+                    <p class="mb-1 text-xs font-medium text-muted-foreground">
+                      Rewards
+                    </p>
+                    <div class="text-sm flex gap-2">
+                      {#each rewards as reward}
+                        <Colored className="truncate" id={reward.resourceId} >
+                          {reward.quantity}
+                        </Colored>
+                      {/each}
+                    </div>
+                  </div>
+
+                  <div class="min-w-0">
+                    <p class="mb-1 text-xs font-medium text-muted-foreground">
+                      Average / minute
+                    </p>
+                    <div class="text-sm flex gap-2">
+                      {#each average as reward}
+                        <Colored className="truncate" id={reward.resourceId} >
+                          {reward.quantity}
+                        </Colored>
+                      {/each}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {/each}
+          </div>
+        </ScrollArea>
+      {:else}
+        <p class="py-6 text-center text-sm text-muted-foreground">
+          No runs recorded yet.
+        </p>
+      {/if}
+    </div>
+
+    <Dialog.Footer>
+      <Dialog.Close>
+        <Button variant="outline">Close</Button>
+      </Dialog.Close>
+    </Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>

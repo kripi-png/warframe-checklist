@@ -1,10 +1,11 @@
 <script lang="ts">
-import type { WarframeStore } from '$lib/stores/createWarframeStore';
 import { settingsStore } from '$lib/stores/UserSettings';
-import { getCostColor, itemName } from '$lib/utils';
-import { Label } from '@smui/common';
-import Paper from '@smui/paper';
-import Tooltip, { Wrapper } from '@smui/tooltip';
+import { itemName } from '$lib/utils';
+import * as Card from '$lib/components/ui/card/index.js';
+import * as Tooltip from '$lib/components/ui/tooltip/index.js';
+import Separator from '$lib/components/ui/separator/separator.svelte';
+import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import Colored from './molecules/Colored.svelte';
 
 type Props = {
   warframeStore: WarframeStore;
@@ -56,53 +57,145 @@ const estimatedTimes = $derived.by(() => {
 
 const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);
 const dailyStandingCap = $derived(16_000 + masteryRank * 500);
+const days = $derived(totalNeeded['standing'] / dailyStandingCap);
 </script>
 
-<Paper>
-  <h2 class="text-center text-lg capitalize">Total:</h2>
-  {#each Object.entries(totalNeeded).filter((entry) => entry[1] > 0) as [resourceId, quantity]}
-    <p style={`color: ${getCostColor(resourceId)}`}>{itemName(resourceId)}: {quantity}</p>
-  {/each}
+<div class="flex flex-col gap-3 mt-2">
+{#if Object.values(totalNeeded).some((quantity) => quantity > 0)}
+<Card.Root>
+  <Card.Header class="pb-3">
+    <Card.Title class="text-center text-lg">
+      Total Required
+    </Card.Title>
+  </Card.Header>
 
-  {#if Object.keys(averagePerMinutes).length}
-    <br>
-    <h2 class="text-center text-lg capitalize">Average per minute:</h2>
-    {#each Object.entries(averagePerMinutes) as [resourceId, value]}
-      <p style={`color: ${getCostColor(resourceId)}`}>
-        {itemName(resourceId)}: {value.toFixed(2)} / min
-      </p>
-    {/each}
-  {/if}
+  <Card.Content>
+    <div class="space-y-2">
+      {#each Object.entries(totalNeeded).filter(([, quantity]) => quantity > 0) as [resourceId, quantity]}
+        <div class="flex items-center justify-between gap-2 text-sm">
+          <Colored className="truncate" id={resourceId} >
+            {itemName(resourceId)}
+          </Colored>
 
-  {#if Object.keys(estimatedTimes).length || warframeStore.standingItems.length}
-    <br>
-    <h2 class="text-center text-lg capitalize">Required time:</h2>
+          <span class="shrink-0 font-medium tabular-nums">
+            {quantity.toLocaleString()}
+          </span>
+        </div>
+      {/each}
+    </div>
+  </Card.Content>
+</Card.Root>
+{/if}
+
+{#if Object.keys(averagePerMinutes).length}
+<Card.Root>
+  <Card.Header class="pb-3">
+    <Card.Title class="text-center text-lg">
+      Average Rate
+    </Card.Title>
+  </Card.Header>
+
+  <Card.Content>
+    <div class="space-y-2">
+      {#each Object.entries(averagePerMinutes) as [resourceId, value]}
+        <div class="flex items-center justify-between gap-2 text-sm">
+          <Colored className="truncate" id={resourceId} >
+            {itemName(resourceId)}
+          </Colored>
+
+          <span class="shrink-0 font-medium tabular-nums">
+            {value.toFixed(2)}
+            <span class="text-muted-foreground font-normal">/ min</span>
+          </span>
+        </div>
+      {/each}
+    </div>
+  </Card.Content>
+</Card.Root>
+{/if}
+
+{#if Object.keys(estimatedTimes).length || warframeStore.standingItems.length}
+<Card.Root>
+  <Card.Header class="pb-3">
+    <Card.Title class="text-center text-lg">
+      Time Estimates
+    </Card.Title>
+  </Card.Header>
+
+  <Card.Content class="space-y-3">
     {#if warframeStore.standingItems.length}
-      <h3 class="text-center text-sm capitalize">Mastery Rank {masteryRank}</h3>
-      {@const days = totalNeeded["standing"] / dailyStandingCap}
-      <p>Daily cap: {dailyStandingCap}</p>
-      <p>Days taken: {days.toFixed(2)}</p>
+      <div class="space-y-3">
+        <div class="text-center text-sm font-medium text-muted-foreground">
+          Standing
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted-foreground">Mastery Rank</span>
+          <span class="font-medium tabular-nums">
+            {masteryRank}
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted-foreground">Daily standing cap</span>
+          <span class="font-medium tabular-nums">
+            {dailyStandingCap.toLocaleString()}
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted-foreground">Days required</span>
+          <span class="font-semibold tabular-nums">
+            {Math.ceil(days)}
+          </span>
+        </div>
+      </div>
     {/if}
 
     {#if Object.keys(estimatedTimes).length}
-      <h3 class="text-center text-sm capitalize">Hours / minutes</h3>
-      {#each Object.entries(estimatedTimes) as [resourceId, value]}
-        <Wrapper>
-          <p style={`color: ${getCostColor(resourceId)}`}>
-            {#if value > 60}
-              {itemName(resourceId)}: {(value / 60).toFixed(2)} h
-            {:else}
-              {itemName(resourceId)}: {value.toFixed(2)} min
-            {/if}
-          </p>
-          <Tooltip xPos="center" yPos="above">
-            {@const minutes = value % 60 }
-            {@const hours = (value - minutes) / 60}
-            {@const seconds = (minutes % 1) * 60}
-            <Label class="text-lg">{`${hours}h ${Math.trunc(minutes)}min ${Math.trunc(seconds)}sec`}</Label>
-          </Tooltip>
-        </Wrapper>
-      {/each}
+      {#if warframeStore.standingItems.length}
+        <Separator />
+      {/if}
+
+      <div class="space-y-3">
+        <div class="text-center text-sm font-medium text-muted-foreground">
+          Resource Farming
+        </div>
+
+        <div class="space-y-2">
+          {#each Object.entries(estimatedTimes) as [resourceId, value]}
+            {@const hours = Math.floor(value / 60)}
+            {@const minutes = Math.floor(value % 60)}
+            {@const seconds = Math.floor((value % 1) * 60)}
+
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <Colored className="truncate" id={resourceId} >
+                {itemName(resourceId)}
+              </Colored>
+
+              <Tooltip.Root>
+                <Tooltip.Trigger>
+                  <span class="shrink-0 font-medium tabular-nums">
+                    {#if hours > 0}
+                      {hours}h {minutes}m
+                    {:else}
+                      {minutes}m
+                    {/if}
+                  </span>
+                </Tooltip.Trigger>
+
+                <Tooltip.Content>
+                  <span class="text-sm tabular-nums">
+                    {`${hours}h ${minutes}m ${seconds}s`}
+                  </span>
+                </Tooltip.Content>
+              </Tooltip.Root>
+            </div>
+          {/each}
+        </div>
+      </div>
     {/if}
-  {/if}
-</Paper>
+  </Card.Content>
+</Card.Root>
+{/if}
+</div>
