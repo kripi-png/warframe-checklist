@@ -2,7 +2,7 @@ import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const crystals = (blue: number, red: number): Cost[] => [
   { resourceId: 'blue', quantity: blue },
-	{ resourceId: 'red', quantity: red },
+  { resourceId: 'red', quantity: red },
 ];
 
 const citrineSection: PageSection = {
@@ -78,13 +78,13 @@ const steflosSection: PageSection = {
 };
 
 const otherRewardsSection: PageSection = {
-	id: 'other-rewards',
-	name: 'Other Rewards',
+  id: 'other-rewards',
+  name: 'Other Rewards',
 
-	items: [
+  items: [
     {
       itemId: 'citrine-prex',
-      cost: crystals(100, 100)
+      cost: crystals(100, 100),
     },
     {
       itemId: 'citrine-in-action-glyph',
@@ -94,7 +94,7 @@ const otherRewardsSection: PageSection = {
       itemId: 'citrine-last-wish-factory-scene',
       cost: crystals(1000, 1000),
     },
-	]
+  ],
 };
 
 const arcanesSection: PageSection = {
@@ -131,14 +131,14 @@ const arcanesSection: PageSection = {
 };
 
 export const citrinePage: AcquisitionPage = {
-	id: 'citrine',
+  id: 'citrine',
   name: 'Citrine',
 
-	sections: [
+  sections: [
     citrineSection,
     corufellSection,
     steflosSection,
     otherRewardsSection,
-    arcanesSection
-	]
+    arcanesSection,
+  ],
 };

@@ -150,7 +150,7 @@ export function createWarframeStore(
       const costs = this.getSectionItem(itemId)?.cost;
       if (!costs) return false;
 
-      const costsIds = costs.map(cost => cost.resourceId)
+      const costsIds = costs.map((cost) => cost.resourceId);
 
       // loop through user's balance and compare the items to item cost object
       for (const balance of state.current.balance.concat(

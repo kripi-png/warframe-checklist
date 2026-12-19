@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import {WarframeStores} from '$lib/stores/WarframeStores';
+import { WarframeStores } from '$lib/stores/WarframeStores';
 import { CURRENT_VERSION } from '$lib/migrations';
 import { itemName } from '$lib/utils';
 
 describe('warframe stores', () => {
   it('initiates', () => {
     for (const store of Object.values(WarframeStores)) {
-
       expect(store.version).toEqual(CURRENT_VERSION);
       store.balance
         .map((bal) => bal.quantity)

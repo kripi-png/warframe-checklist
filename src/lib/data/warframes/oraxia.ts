@@ -1,11 +1,11 @@
 /* Template file to be cloned */
-import type { AcquisitionPage, Cost, PageSection } from "../types";
+import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const scuttlerHusks = (quantity: number): Cost[] => [
   {
     resourceId: 'scuttler-husks',
-    quantity
-  }
+    quantity,
+  },
 ];
 
 const oraxiaSection: PageSection = {
@@ -16,7 +16,7 @@ const oraxiaSection: PageSection = {
     { itemId: 'oraxia-chassis-blueprint', cost: scuttlerHusks(20) },
     { itemId: 'oraxia-neuroptics-blueprint', cost: scuttlerHusks(20) },
     { itemId: 'oraxia-systems-blueprint', cost: scuttlerHusks(20) },
-  ]
+  ],
 };
 
 const weaponsSection: PageSection = {
@@ -31,8 +31,8 @@ const weaponsSection: PageSection = {
     { itemId: 'spinnerex-handle-blueprint', cost: scuttlerHusks(16) },
     { itemId: 'spinnerex-string-blueprint', cost: scuttlerHusks(16) },
     { itemId: 'thalys-blueprint', cost: scuttlerHusks(96) },
-  ]
-}
+  ],
+};
 
 const otherSection: PageSection = {
   id: 'other',
@@ -43,16 +43,12 @@ const otherSection: PageSection = {
     { itemId: 'isleweaver-drift-atoll-scene', cost: scuttlerHusks(25) },
     { itemId: 'scholars-landing-scene', cost: scuttlerHusks(25) },
     { itemId: 'duviri-throne-room-scene', cost: scuttlerHusks(25) },
-  ]
+  ],
 };
 
 export const oraxiaPage: AcquisitionPage = {
-	id: 'oraxia',
+  id: 'oraxia',
   name: 'Oraxia',
 
-  sections: [
-    oraxiaSection,
-    weaponsSection,
-    otherSection
-	]
+  sections: [oraxiaSection, weaponsSection, otherSection],
 };

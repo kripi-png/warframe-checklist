@@ -1,53 +1,40 @@
 /* Template file to be cloned */
-import type { AcquisitionPage, Cost, PageSection } from "../types";
+import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const _resource = (quantity: number): Cost[] => [
   {
     resourceId: 'resource',
-    quantity
-  }
+    quantity,
+  },
 ];
 
 const excaliburSection: PageSection = {
   id: 'excalibur',
   name: 'Excalibur',
-  items: [
-
-  ]
+  items: [],
 };
 
 const bratonSection: PageSection = {
   id: 'braton',
   name: 'Braton',
-  items: [
-
-  ]
-}
+  items: [],
+};
 
 const latoSection: PageSection = {
   id: 'lato',
   name: 'Lato',
-  items: [
-
-  ]
-}
+  items: [],
+};
 
 const otherSection: PageSection = {
   id: 'other',
   name: 'Other',
-  items: [
-
-  ]
+  items: [],
 };
 
 export const excaliburPage: AcquisitionPage = {
-	id: 'excalibur',
+  id: 'excalibur',
   name: 'Excalibur',
 
-  sections: [
-    excaliburSection,
-    bratonSection,
-    latoSection,
-    otherSection
-	]
+  sections: [excaliburSection, bratonSection, latoSection, otherSection],
 };

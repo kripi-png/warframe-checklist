@@ -162,7 +162,6 @@ export const orionSiriusPage: AcquisitionPage = {
   ],
 };
 
-
 // {
 //   id: 'honoria',
 //   name: 'Honoria',

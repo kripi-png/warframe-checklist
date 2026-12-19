@@ -170,4 +170,4 @@ export const WarframeStores: Record<string, WarframeStore> = {
   dagath: dagathStore,
   'incarnon-adapters': incarnonAdapterStore,
   praghasa: praghasaStore,
-}
+};
