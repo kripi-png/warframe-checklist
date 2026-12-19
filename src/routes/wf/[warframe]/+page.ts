@@ -1,8 +1,8 @@
 import type { PageLoad } from './$types';
-import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import { error } from '@sveltejs/kit';
-import { WarframeStores } from '$lib/stores/WarframeStores';
-import { FactionStores } from '$lib/stores/FactionStores';
+import { WarframeStores } from '#lib/stores/WarframeStores.ts';
+import { FactionStores } from '#lib/stores/FactionStores.ts';
 
 const DATA: Record<string, WarframeStore> = {
   ...WarframeStores,

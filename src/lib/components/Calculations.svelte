@@ -1,10 +1,10 @@
 <script lang="ts">
-import { settingsStore } from '$lib/stores/UserSettings';
-import { itemName } from '$lib/utils';
-import * as Card from '$lib/components/ui/card/index.js';
-import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-import Separator from '$lib/components/ui/separator/separator.svelte';
-import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { itemName } from '#lib/utils.ts';
+import * as Card from '#lib/components/ui/card/index.js';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import Separator from '#lib/components/ui/separator/separator.svelte';
+import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import Colored from './molecules/Colored.svelte';
 
 type Props = {
@@ -164,9 +164,9 @@ const days = $derived(totalNeeded['standing'] / dailyStandingCap);
 
         <div class="space-y-2">
           {#each Object.entries(estimatedTimes) as [resourceId, value]}
-            {@const hours = Math.floor(value / 60)}
-            {@const minutes = Math.floor(value % 60)}
-            {@const seconds = Math.floor((value % 1) * 60)}
+            {const hours = $derived(Math.floor(value / 60))}
+            {const minutes = $derived(Math.floor(value % 60))}
+            {const seconds = $derived(Math.floor((value % 1) * 60))}
 
             <div class="flex items-center justify-between gap-2 text-sm">
               <Colored className="truncate" id={resourceId} >

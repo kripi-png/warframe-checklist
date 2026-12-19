@@ -7,6 +7,7 @@
   "scripts": {
     "paraglide": "paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide",
     "dev": "vite dev",
+    "format": "pnpm biome check .",
     "build": "pnpm paraglide && vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
@@ -22,7 +23,8 @@
     "@internationalized/date": "^3.12.4",
     "@lucide/svelte": "^1.94.0",
     "@masonry-grid/svelte": "^1.1.2",
-    "@sveltejs/kit": "^2.70.3",
+    "@sveltejs/adapter-vercel": "^7.0.5",
+    "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/svelte": "^5.4.2",
@@ -46,5 +48,9 @@
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

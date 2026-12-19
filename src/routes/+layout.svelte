@@ -1,12 +1,12 @@
 <script lang="ts">
 import '../app.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
-import favicon from '$lib/assets/favicon.svg';
-import { initLayout } from '$lib/layout.svelte';
+import favicon from '#lib/assets/favicon.svg';
+import { initLayout } from '#lib/layout.svelte.ts';
 import { setLocale } from '../paraglide/runtime';
-import { settingsStore } from '$lib/stores/UserSettings';
-import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-import * as Sidebar from '$lib/components/ui/sidebar/index.js';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 
 let { children } = $props();
 const slots = initLayout();

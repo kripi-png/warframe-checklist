@@ -1,5 +1,5 @@
-import type { AcquisitionState } from '$lib/data/types';
-import { CURRENT_VERSION, migrate } from '$lib/migrations';
+import type { AcquisitionState } from '#lib/data/types.ts';
+import { CURRENT_VERSION, migrate } from '#lib/migrations.ts';
 import { describe, expect, it } from 'vitest';
 
 describe('migrate', () => {

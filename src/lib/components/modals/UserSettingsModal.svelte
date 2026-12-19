@@ -1,12 +1,12 @@
 <script lang="ts">
-import { settingsStore } from '$lib/stores/UserSettings';
-import { itemName } from '$lib/utils';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { itemName } from '#lib/utils.ts';
 
-import * as Dialog from '$lib/components/ui/dialog/index.js';
-import * as Switch from '$lib/components/ui/switch/index.js';
-import { Input } from '$lib/components/ui/input/index.js';
-import { Label } from '$lib/components/ui/label/index.js';
-import { Button } from '$lib/components/ui/button/index.js';
+import * as Dialog from '#lib/components/ui/dialog/index.js';
+import * as Switch from '#lib/components/ui/switch/index.js';
+import { Input } from '#lib/components/ui/input/index.js';
+import { Label } from '#lib/components/ui/label/index.js';
+import { Button } from '#lib/components/ui/button/index.js';
 
 type Props = {
   open: boolean;
@@ -45,7 +45,7 @@ const settings: LocalSettings = $derived(
 
     <div class="space-y-5 py-2">
       {#each settingKeys as settingKey}
-        {@const value = settings[settingKey]}
+        {const value = $derived(settings[settingKey])}
 
         <div class="flex items-center justify-between gap-4">
           <Label for={`setting-${settingKey}`}>

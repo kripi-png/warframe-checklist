@@ -1,4 +1,4 @@
-import type { AcquisitionPage, Cost, PageSection } from '$lib/data/types';
+import type { AcquisitionPage, Cost, PageSection } from '#lib/data/types.ts';
 
 const fergolyte = (quantity: number): Cost[] => [
   {

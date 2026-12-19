@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getCircuitRotation, getRotationStartDate } from '$lib/utils';
+import { getCircuitRotation, getRotationStartDate } from '#lib/utils.ts';
 
 describe('getCircuitRotation', () => {
   it('returns 0 on the base date (Group A)', () => {

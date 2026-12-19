@@ -1,13 +1,13 @@
 <script lang="ts">
-import ItemBlock from '$lib/components/ItemBlock.svelte';
-import ItemBlockFrame from '$lib/components/ItemBlockFrame.svelte';
-import { getChecklistContext } from '$lib/context/checklist';
-import { getCircuitRotation } from '$lib/utils';
+import ItemBlock from '#lib/components/ItemBlock.svelte';
+import ItemBlockFrame from '#lib/components/ItemBlockFrame.svelte';
+import { getChecklistContext } from '#lib/context/checklist.ts';
+import { getCircuitRotation } from '#lib/utils.ts';
 import { BalancedMasonryGrid as MasonryGrid } from '@masonry-grid/svelte';
 
 const checklistStore = getChecklistContext();
 
-let rotation = null;
+let rotation = $state<number | null>(null);
 if (checklistStore.data.id === 'incarnon_adapters') {
   rotation = getCircuitRotation();
 }

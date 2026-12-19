@@ -1,11 +1,11 @@
 <script lang="ts">
-import { layout } from '$lib/layout.svelte';
-import { setChecklistContext } from '$lib/context/checklist';
-import AppSidebar from '$lib/components/app-sidebar.svelte';
-import HistoryModal from '$lib/components/modals/HistoryModal.svelte';
-import UserSettingsModal from '$lib/components/modals/UserSettingsModal.svelte';
-import StandingItemModal from '$lib/components/modals/StandingItemModal.svelte';
-import ItemChecklists from '$lib/components/ItemChecklists.svelte';
+import { layout } from '#lib/layout.svelte.ts';
+import { setChecklistContext } from '#lib/context/checklist.ts';
+import AppSidebar from '#lib/components/app-sidebar.svelte';
+import HistoryModal from '#lib/components/modals/HistoryModal.svelte';
+import UserSettingsModal from '#lib/components/modals/UserSettingsModal.svelte';
+import StandingItemModal from '#lib/components/modals/StandingItemModal.svelte';
+import ItemChecklists from '#lib/components/ItemChecklists.svelte';
 import type { PageProps } from './$types';
 
 layout({ custom });

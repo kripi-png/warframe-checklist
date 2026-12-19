@@ -7,9 +7,9 @@ import type {
   PageSection,
   SectionItem,
   StandingItem,
-} from '$lib/data/types';
+} from '#lib/data/types.ts';
 import { PersistedState } from 'runed';
-import { CURRENT_VERSION, migrate } from '$lib/migrations';
+import { CURRENT_VERSION, migrate } from '#lib/migrations.ts';
 
 export function createWarframeStore(
   key: string,

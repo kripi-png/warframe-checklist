@@ -1,14 +1,14 @@
 <script lang="ts">
-import { settingsStore } from '$lib/stores/UserSettings';
-import { getChecklistContext } from '$lib/context/checklist';
-import { itemName } from '$lib/utils';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { getChecklistContext } from '#lib/context/checklist.ts';
+import { itemName } from '#lib/utils.ts';
 import BlockTitleArea from './BlockTitleArea.svelte';
 import InputWithButtons from './molecules/InputWithButtons.svelte';
-import { Button } from '$lib/components/ui/button/index.js';
-import * as Card from '$lib/components/ui/card/index.js';
-import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-import * as Checkbox from '$lib/components/ui/checkbox/index.js';
-import type { PageSection } from '$lib/data/types';
+import { Button } from '#lib/components/ui/button/index.js';
+import * as Card from '#lib/components/ui/card/index.js';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import * as Checkbox from '#lib/components/ui/checkbox/index.js';
+import type { PageSection } from '#lib/data/types.ts';
 import Colored from './molecules/Colored.svelte';
 
 type Props = {
@@ -55,22 +55,22 @@ let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
     <Card.Content class="px-2 pb-3 pt-0">
       <div class="divide-y">
         {#each section.items as sectionItem, i (sectionItem.itemId + '_' + i)}
-          {@const item = checklist.getItem(sectionItem.itemId)}
+          {const item = $derived(checklist.getItem(sectionItem.itemId))}
 
           {#if item}
-            {@const canAfford = checklist.canAfford(sectionItem.itemId)}
-            {@const isItemCompleted = checklist.isCompleted(
+            {const canAfford = $derived(checklist.canAfford(sectionItem.itemId))}
+            {const isItemCompleted = $derived(checklist.isCompleted(
               sectionItem.itemId,
               includeHelminthSacrifice
-            )}
-            {@const requiredToComplete = checklist.getRequiredToComplete(
+            ))}
+            {const requiredToComplete = $derived(checklist.getRequiredToComplete(
               sectionItem.itemId,
               includeHelminthSacrifice
-            )}
-            {@const acquired = checklist.getAcquired(item.id)}
+            ))}
+            {const acquired = $derived(checklist.getAcquired(item.id))}
 
             {#if !(hideCompleted && isItemCompleted)}
-              {@const canPurchase = canAfford && !isItemCompleted}
+              {const canPurchase = $derived(canAfford && !isItemCompleted)}
 
               <div class="grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]">
                 <!-- ITEM NAME AND COMPLETION -->

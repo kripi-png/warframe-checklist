@@ -1,5 +1,5 @@
 import type { Item } from './data/types';
-import { m } from '$lib/paraglide/messages';
+import { m } from '#lib/paraglide/messages.js';
 
 export const getArcaneLevel = (count: number) => {
   if (count >= 21) return 5;

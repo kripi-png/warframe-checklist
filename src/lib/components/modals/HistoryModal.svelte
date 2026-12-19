@@ -1,13 +1,13 @@
 <script lang="ts">
-import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import HistoryEntryForm from '../molecules/HistoryEntryForm.svelte';
-import type { Cost } from '$lib/data/types';
-import { itemName, secondsToMinutes } from '$lib/utils';
+import type { Cost } from '#lib/data/types.ts';
+import { itemName, secondsToMinutes } from '#lib/utils.ts';
 
-import * as Dialog from '$lib/components/ui/dialog/index.js';
-import { Button } from '$lib/components/ui/button/index.js';
-import { Separator } from '$lib/components/ui/separator/index.js';
-import { ScrollArea } from '$lib/components/ui/scroll-area/index.js';
+import * as Dialog from '#lib/components/ui/dialog/index.js';
+import { Button } from '#lib/components/ui/button/index.js';
+import { Separator } from '#lib/components/ui/separator/index.js';
+import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
 import Colored from '../molecules/Colored.svelte';
 
 type Props = {
@@ -59,12 +59,12 @@ const resourceIds = $derived(
         <ScrollArea class="max-h-[40vh]">
           <div class="space-y-3 pr-4">
             {#each store.history as historyEntry (historyEntry.id)}
-              {@const duration = historyEntry.duration}
-              {@const rewards = historyEntry.rewards}
-              {@const average = calculateAverages(
+              {const duration = $derived(historyEntry.duration)}
+              {const rewards = $derived(historyEntry.rewards)}
+              {const average = $derived(calculateAverages(
                 duration,
                 historyEntry.rewards
-              )}
+              ))}
 
               <div class="space-y-2 rounded-md border p-3">
                 <div class="flex items-center justify-between gap-3">

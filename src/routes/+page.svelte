@@ -1,13 +1,13 @@
 <script lang="ts">
-import { layout } from '$lib/layout.svelte';
+import { layout } from '#lib/layout.svelte.ts';
 
-import * as Card from '$lib/components/ui/card/index.js';
-import { Separator } from '$lib/components/ui/separator/index.js';
-import { WarframeStores } from '$lib/stores/WarframeStores';
-import { FactionStores } from '$lib/stores/FactionStores';
+import * as Card from '#lib/components/ui/card/index.js';
+import { Separator } from '#lib/components/ui/separator/index.js';
+import { WarframeStores } from '#lib/stores/WarframeStores.ts';
+import { FactionStores } from '#lib/stores/FactionStores.ts';
 import { onMount } from 'svelte';
-import CircularProgress from '$lib/components/molecules/CircularProgress.svelte';
-import { settingsStore } from '$lib/stores/UserSettings';
+import CircularProgress from '#lib/components/molecules/CircularProgress.svelte';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
 
 layout({});
 

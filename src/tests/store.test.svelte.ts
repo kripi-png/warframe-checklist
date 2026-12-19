@@ -1,9 +1,9 @@
-import type { Cost, Item } from '$lib/data/types';
-import { CURRENT_VERSION } from '$lib/migrations';
+import type { Cost, Item } from '#lib/data/types.ts';
+import { CURRENT_VERSION } from '#lib/migrations.ts';
 import {
   createWarframeStore,
   type WarframeStore,
-} from '$lib/stores/createWarframeStore';
+} from '#lib/stores/createWarframeStore.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 const coin = (quantity: number, resourceId: string = 'coin'): Cost[] => [

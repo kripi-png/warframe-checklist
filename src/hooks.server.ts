@@ -1,14 +1,17 @@
-import type { Handle } from '@sveltejs/kit';
-import { paraglideMiddleware } from '$lib/paraglide/server';
-import { getTextDirection } from '$lib/paraglide/runtime';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
+import { getTextDirection } from '#lib/paraglide/runtime.js';
 
-// creating a handle to use the paraglide middleware
 const paraglideHandle: Handle = ({ event, resolve }) =>
   paraglideMiddleware(
     event.request,
     ({ request: localizedRequest, locale }) => {
-      event.request = localizedRequest;
-      return resolve(event, {
+      const localizedEvent = {
+        ...event,
+        request: localizedRequest,
+      };
+
+      return resolve(localizedEvent, {
         transformPageChunk: ({ html }) => {
           return html
             .replace('%lang%', locale)

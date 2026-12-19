@@ -1,12 +1,12 @@
 <script lang="ts">
-import { itemName } from '$lib/utils';
-import type { StandingItem } from '$lib/data/types';
-import { settingsStore } from '$lib/stores/UserSettings';
+import { itemName } from '#lib/utils.ts';
+import type { StandingItem } from '#lib/data/types.ts';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
 
-import * as Dialog from '$lib/components/ui/dialog/index.js';
-import { Input } from '$lib/components/ui/input/index.js';
-import { Label } from '$lib/components/ui/label/index.js';
-import { Button } from '$lib/components/ui/button/index.js';
+import * as Dialog from '#lib/components/ui/dialog/index.js';
+import { Input } from '#lib/components/ui/input/index.js';
+import { Label } from '#lib/components/ui/label/index.js';
+import { Button } from '#lib/components/ui/button/index.js';
 
 type Props = {
   open: boolean;

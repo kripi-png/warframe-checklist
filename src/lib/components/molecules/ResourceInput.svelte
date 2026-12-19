@@ -1,8 +1,8 @@
 <script lang="ts">
-import type { Cost } from '$lib/data/types';
-import { itemName } from '$lib/utils';
-import * as Field from '$lib/components/ui/field/index.js';
-import { Input } from '$lib/components/ui/input/index.js';
+import type { Cost } from '#lib/data/types.ts';
+import { itemName } from '#lib/utils.ts';
+import * as Field from '#lib/components/ui/field/index.js';
+import { Input } from '#lib/components/ui/input/index.js';
 import Colored from './Colored.svelte';
 
 interface Props {

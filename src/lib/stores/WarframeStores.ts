@@ -15,24 +15,24 @@ import {
   templeItems,
   urielItems,
   vorunaItems,
-} from '$lib/data/items';
+} from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
-import { citrinePage } from '$lib/data/warframes/citrine';
-import { folliePage } from '$lib/data/warframes/follie';
-import { jadePage } from '$lib/data/warframes/jade';
-import { koumeiPage } from '$lib/data/warframes/koumei';
-import { narinPage } from '$lib/data/warframes/narin';
-import { nokkoPage } from '$lib/data/warframes/nokko';
-import { oraxiaPage } from '$lib/data/warframes/oraxia';
-import { orionSiriusPage } from '$lib/data/warframes/sirius_orion';
-import { templePage } from '$lib/data/warframes/temple';
-import { vorunaPage } from '$lib/data/warframes/voruna';
-import { kullervoPage } from '$lib/data/warframes/kullervo';
-import { urielPage } from '$lib/data/warframes/uriel';
-import { dantePage } from '$lib/data/warframes/dante';
-import { dagathPage } from '$lib/data/warframes/dagath';
-import { incaronAdapterPage } from '$lib/data/incarnon_adapters';
-import { praghasaPage } from '$lib/data/taubound_praghasa';
+import { citrinePage } from '#lib/data/warframes/citrine.ts';
+import { folliePage } from '#lib/data/warframes/follie.ts';
+import { jadePage } from '#lib/data/warframes/jade.ts';
+import { koumeiPage } from '#lib/data/warframes/koumei.ts';
+import { narinPage } from '#lib/data/warframes/narin.ts';
+import { nokkoPage } from '#lib/data/warframes/nokko.ts';
+import { oraxiaPage } from '#lib/data/warframes/oraxia.ts';
+import { orionSiriusPage } from '#lib/data/warframes/sirius_orion.ts';
+import { templePage } from '#lib/data/warframes/temple.ts';
+import { vorunaPage } from '#lib/data/warframes/voruna.ts';
+import { kullervoPage } from '#lib/data/warframes/kullervo.ts';
+import { urielPage } from '#lib/data/warframes/uriel.ts';
+import { dantePage } from '#lib/data/warframes/dante.ts';
+import { dagathPage } from '#lib/data/warframes/dagath.ts';
+import { incaronAdapterPage } from '#lib/data/incarnon_adapters.ts';
+import { praghasaPage } from '#lib/data/taubound_praghasa.ts';
 
 export const praghasaStore = createWarframeStore(
   'praghasa',

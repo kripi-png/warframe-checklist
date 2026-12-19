@@ -1,11 +1,11 @@
 <script lang="ts">
 import ChevronLeft from '@lucide/svelte/icons/chevron-left';
 import { goto } from '$app/navigation';
-import { Button } from '$lib/components/ui/button/index.js';
-import * as Sidebar from '$lib/components/ui/sidebar/index.js';
-import Calculations from '$lib/components/Calculations.svelte';
-import ResourceInput from '$lib/components/molecules/ResourceInput.svelte';
-import type { WarframeStore } from '$lib/stores/createWarframeStore';
+import { Button } from '#lib/components/ui/button/index.js';
+import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+import Calculations from '#lib/components/Calculations.svelte';
+import ResourceInput from '#lib/components/molecules/ResourceInput.svelte';
+import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 
 type Props = {
   warframeStore: WarframeStore;

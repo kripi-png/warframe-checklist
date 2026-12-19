@@ -1,13 +1,13 @@
 <script lang="ts">
 import ChevronUp from '@lucide/svelte/icons/chevron-up';
 import ChevronDown from '@lucide/svelte/icons/chevron-down';
-import { settingsStore } from '$lib/stores/UserSettings';
-import { getChecklistContext } from '$lib/context/checklist';
-import { getRotationStartDate, itemName } from '$lib/utils';
-import * as Tooltip from '$lib/components/ui/tooltip/index.js';
-import { Progress } from '$lib/components/ui/progress/index.js';
-import { Button } from '$lib/components/ui/button/index.js';
-import type { PageSection } from '$lib/data/types';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { getChecklistContext } from '#lib/context/checklist.ts';
+import { getRotationStartDate, itemName } from '#lib/utils.ts';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import { Progress } from '#lib/components/ui/progress/index.js';
+import { Button } from '#lib/components/ui/button/index.js';
+import type { PageSection } from '#lib/data/types.ts';
 
 const checklist = getChecklistContext();
 type Props = {
@@ -48,10 +48,7 @@ const handleOpenToggle = () => {
   <div></div>
 
   <div class="space-y-1 text-center">
-    <h2
-      class="text-2xl font-bold text-foreground"
-      class:text-lime-400={isActiveRotationSection}
-    >
+    <h2 class={["text-2xl, font-bold, text-foreground", { "text-lime-400": { isActiveRotationSection }}]}>
       {section.name}
     </h2>
 

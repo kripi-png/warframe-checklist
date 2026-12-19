@@ -1,7 +1,7 @@
-import { factionTau1Items, factionTau2Items } from '$lib/data/items';
+import { factionTau1Items, factionTau2Items } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
-import { tau1Page } from '$lib/data/factions/fornax_alliance';
-import { tau2Page } from '$lib/data/factions/cleaving_glaive';
+import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
+import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
 
 export const fornaxAllianceStore = createWarframeStore(
   'tau1',
