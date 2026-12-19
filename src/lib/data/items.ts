@@ -275,7 +275,7 @@ export const follieItems: Item[] = [
     type: 'cosmetic',
   },
   {
-    id: 'truths-hammer',
+    id: 'truths-flame',
     type: 'other',
   },
 ];

@@ -89,7 +89,7 @@ const otherRewardsSection: PageSection = {
       cost: atramentum(600),
     },
     {
-      itemId: 'truths-hammer',
+      itemId: 'truths-flame',
       cost: atramentum(360),
     },
   ],
