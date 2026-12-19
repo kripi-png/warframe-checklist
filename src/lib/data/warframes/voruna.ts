@@ -3,7 +3,7 @@ import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const luaThraxPlasm = (quantity: number): Cost[] => [
   {
-    resourceId: 'lua-thrax-plasm',
+    resourceId: 'lua-thrax-plasma',
     quantity,
   },
 ];
@@ -51,8 +51,8 @@ const sarofangSection: PageSection = {
 };
 
 const perigaleSection: PageSection = {
-  id: 'lato',
-  name: 'Lato',
+  id: 'perigale',
+  name: 'Perigale',
   items: [
     {
       itemId: 'perigale-blueprint',
