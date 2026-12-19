@@ -1,6 +1,5 @@
 <script lang="ts">
 import '../app.css';
-import '@fortawesome/fontawesome-free/css/all.min.css';
 import favicon from '#lib/assets/favicon.svg';
 import { initLayout } from '#lib/layout.svelte.ts';
 import { setLocale } from '../paraglide/runtime';

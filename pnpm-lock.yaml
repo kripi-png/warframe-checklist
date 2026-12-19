@@ -184,10 +184,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@fortawesome/fontawesome-free':
-        specifier: ^7.3.1
-        version: 7.3.1
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.11
@@ -457,10 +453,6 @@ packages:
 
   '@fontsource-variable/outfit@5.3.1':
     resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
-
-  '@fortawesome/fontawesome-free@7.3.1':
-    resolution: {integrity: sha512-wmglKKPDIkgV3aWlZzWECCPoGIkYCulzBwxG9+w7rc5BGapZ6cPMpoPOT8k36J0Ni7PPX6c/rsoMWfS4d1MUMg==}
-    engines: {node: '>=6'}
 
   '@inlang/paraglide-js@3.5.1':
     resolution: {integrity: sha512-zm5ybmb7LFY1K/6LwP4ePJ0BX0zrNH7+xqT4pv+Qsw1KE/IrMKoqLXl8K9YN3qQunD+wRXM+08nAWDjHfQ7ozw==}
@@ -1974,8 +1966,6 @@ snapshots:
   '@floating-ui/utils@0.2.12': {}
 
   '@fontsource-variable/outfit@5.3.1': {}
-
-  '@fortawesome/fontawesome-free@7.3.1': {}
 
   '@inlang/paraglide-js@3.5.1(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.3)(jiti@2.7.0))':
     dependencies:
