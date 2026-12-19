@@ -104,7 +104,7 @@ const resourceIds = $derived(
                     <div class="text-sm flex gap-2">
                       {#each average as reward}
                         <Colored className="truncate" id={reward.resourceId} >
-                          {reward.quantity}
+                          {reward.quantity.toFixed(2)}
                         </Colored>
                       {/each}
                     </div>
