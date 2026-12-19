@@ -4,3 +4,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - vite@8.3.1 || 8.3.2
   - globals@17.13.0
+  - bits-ui@2.24.2
+  - svelte@5.62.0
