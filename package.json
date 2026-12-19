@@ -16,7 +16,7 @@
     "test": "npm run test:unit -- --run"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
+    "@biomejs/biome": "2.6.11",
     "@fontsource-variable/outfit": "^5.3.1",
     "@inlang/paraglide-js": "^2.25.4",
     "@internationalized/date": "^3.12.4",
