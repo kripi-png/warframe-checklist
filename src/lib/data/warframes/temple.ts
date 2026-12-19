@@ -16,7 +16,6 @@ const templeSection: PageSection = {
     { itemId: 'temple-chassis-blueprint', cost: beatingHeartstrings(65) },
     { itemId: 'temple-neuroptics-blueprint', cost: beatingHeartstrings(65) },
     { itemId: 'temple-systems-blueprint', cost: beatingHeartstrings(65) },
-    { itemId: 'temple-and-the-rippers-poster', cost: beatingHeartstrings(120) },
   ],
 };
 
