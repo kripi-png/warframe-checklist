@@ -6,6 +6,7 @@ import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import Separator from '#lib/components/ui/separator/separator.svelte';
 import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import Colored from './molecules/Colored.svelte';
+import type { ItemId } from '#lib/data/types.ts';
 
 type Props = {
   warframeStore: WarframeStore;
@@ -17,10 +18,10 @@ const includeHelminthSacrifice = $derived(
   settingsStore.getSetting('includeHelminthSacrifice') as boolean,
 );
 
-const totalNeeded = $derived.by(() => {
+const totalNeeded: Record<ItemId, number> = $derived.by(() => {
   const needed = warframeStore.getTotalNeeded(includeHelminthSacrifice);
   for (const resource in needed) {
-    needed[resource] -=
+    needed[resource as ItemId] -=
       warframeStore.balance
         .concat(warframeStore.standingItems)
         .find((balance) => balance.resourceId === resource)?.quantity ?? 0;
@@ -29,30 +30,29 @@ const totalNeeded = $derived.by(() => {
 });
 
 const averagePerMinutes = $derived.by(() => {
-  return Object.keys(totalNeeded).reduce<Record<string, number>>(
-    (averages, resourceId) => {
-      const avg = warframeStore.getTotalAveragePerMinute(resourceId);
-      if (avg) {
-        averages[resourceId] = avg.quantity;
-      }
+  return (Object.keys(totalNeeded) as ItemId[]).reduce<
+    Partial<Record<ItemId, number>>
+  >((averages, resourceId) => {
+    const avg = warframeStore.getTotalAveragePerMinute(resourceId);
 
-      return averages;
-    },
-    {},
-  );
+    if (avg) {
+      averages[resourceId] = avg.quantity;
+    }
+
+    return averages;
+  }, {});
 });
 
 const estimatedTimes = $derived.by(() => {
-  return Object.entries(totalNeeded).reduce<Record<string, number>>(
-    (times, [resourceId, total]) => {
-      const avg = averagePerMinutes[resourceId];
-      if (!avg || total <= 0) return times;
+  return (Object.entries(totalNeeded) as [ItemId, number][]).reduce<
+    Record<string, number>
+  >((times, [resourceId, total]) => {
+    const avg = averagePerMinutes[resourceId];
+    if (!avg || total <= 0) return times;
 
-      times[resourceId] = total / avg;
-      return times;
-    },
-    {},
-  );
+    times[resourceId] = total / avg;
+    return times;
+  }, {});
 });
 
 const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);

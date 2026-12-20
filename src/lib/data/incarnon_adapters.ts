@@ -1,7 +1,13 @@
 /* Template file to be cloned */
-import type { AcquisitionPage, Cost, PageSection, SectionItem } from './types';
+import type {
+  AcquisitionPage,
+  Cost,
+  ItemId,
+  PageSection,
+  SectionItem,
+} from './types';
 
-const resource = (resourceId: string, quantity: number): Cost => ({
+const resource = (resourceId: ItemId, quantity: number): Cost => ({
   resourceId,
   quantity,
 });

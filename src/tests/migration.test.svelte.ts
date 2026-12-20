@@ -23,12 +23,12 @@ describe('migrate', () => {
   it('initializes missing properties from initialState', () => {
     const state: Partial<AcquisitionState> = {
       version: 1,
-      acquired: { wood: 5 },
+      acquired: { chips: 5 },
     };
 
     const initialState: AcquisitionState = {
       version: CURRENT_VERSION,
-      balance: [{ resourceId: 'wood', quantity: 10 }],
+      balance: [{ resourceId: 'chips', quantity: 10 }],
       standingItems: [],
       acquired: {},
       history: [],
@@ -36,21 +36,21 @@ describe('migrate', () => {
 
     expect(migrate(state, initialState)).toEqual({
       version: CURRENT_VERSION,
-      balance: [{ resourceId: 'wood', quantity: 10 }],
+      balance: [{ resourceId: 'chips', quantity: 10 }],
       standingItems: [],
-      acquired: { wood: 5 },
+      acquired: { chips: 5 },
       history: [],
     });
   });
 
   describe('balance', () => {
     it('preserves existing quantities', () => {
-      const state = {
-        balance: [{ resourceId: 'wood', quantity: 50 }],
+      const state: Partial<AcquisitionState> = {
+        balance: [{ resourceId: 'chips', quantity: 50 }],
       };
 
-      const initialState = {
-        balance: [{ resourceId: 'wood', quantity: 10 }],
+      const initialState: AcquisitionState = {
+        balance: [{ resourceId: 'chips', quantity: 10 }],
         standingItems: [],
         acquired: {},
         history: [],
@@ -58,21 +58,21 @@ describe('migrate', () => {
       };
 
       expect(migrate(state, initialState).balance).toEqual([
-        { resourceId: 'wood', quantity: 50 },
+        { resourceId: 'chips', quantity: 50 },
       ]);
     });
 
     it('discards resources that no longer exist', () => {
       const state: Partial<AcquisitionState> = {
         balance: [
-          { resourceId: 'wood', quantity: 50 },
-          { resourceId: 'stone', quantity: 25 },
+          { resourceId: 'chips', quantity: 50 },
+          { resourceId: 'moonflesh', quantity: 25 },
         ],
       };
 
-      const initialState = {
+      const initialState: AcquisitionState = {
         ...state,
-        balance: [{ resourceId: 'wood', quantity: 10 }],
+        balance: [{ resourceId: 'chips', quantity: 10 }],
         standingItems: [],
         acquired: {},
         history: [],
@@ -80,18 +80,18 @@ describe('migrate', () => {
       };
 
       expect(migrate(state, initialState).balance).toEqual([
-        { resourceId: 'wood', quantity: 50 },
+        { resourceId: 'chips', quantity: 50 },
       ]);
     });
 
     it('preserves zero quantities', () => {
       const state: Partial<AcquisitionState> = {
-        balance: [{ resourceId: 'wood', quantity: 0 }],
+        balance: [{ resourceId: 'chips', quantity: 0 }],
       };
 
-      const initialState = {
+      const initialState: AcquisitionState = {
         ...state,
-        balance: [{ resourceId: 'wood', quantity: 10 }],
+        balance: [{ resourceId: 'chips', quantity: 10 }],
         standingItems: [],
         acquired: {},
         history: [],
@@ -99,24 +99,24 @@ describe('migrate', () => {
       };
 
       expect(migrate(state, initialState).balance).toEqual([
-        { resourceId: 'wood', quantity: 0 },
+        { resourceId: 'chips', quantity: 0 },
       ]);
     });
 
     it('discards invalid entries without losing valid entries', () => {
       const state: Partial<AcquisitionState> = {
         balance: [
-          { resourceId: 'wood', quantity: 50 },
-          { resourceId: 'invalid', quantity: NaN },
-          { resourceId: 'stone', quantity: 25 },
+          { resourceId: 'chips', quantity: 50 },
+          { resourceId: 'invalid', quantity: NaN } as any,
+          { resourceId: 'moonflesh', quantity: 25 },
         ],
       };
 
-      const initialState = {
+      const initialState: AcquisitionState = {
         ...state,
         balance: [
-          { resourceId: 'wood', quantity: 10 },
-          { resourceId: 'stone', quantity: 10 },
+          { resourceId: 'chips', quantity: 10 },
+          { resourceId: 'moonflesh', quantity: 10 },
         ],
         standingItems: [],
         acquired: {},
@@ -125,8 +125,8 @@ describe('migrate', () => {
       };
 
       expect(migrate(state, initialState).balance).toEqual([
-        { resourceId: 'wood', quantity: 50 },
-        { resourceId: 'stone', quantity: 25 },
+        { resourceId: 'chips', quantity: 50 },
+        { resourceId: 'moonflesh', quantity: 25 },
       ]);
     });
   });
@@ -134,39 +134,39 @@ describe('migrate', () => {
   describe('acquired', () => {
     it('preserves existing acquired values', () => {
       const state: Partial<AcquisitionState> = {
-        acquired: { wood: 5 },
+        acquired: { chips: 5 },
       };
 
       const initialState: AcquisitionState = {
         version: CURRENT_VERSION,
         balance: [],
         standingItems: [],
-        acquired: { wood: 0, stone: 0 },
+        acquired: { chips: 0, maphica: 0 },
         history: [],
       };
 
       expect(migrate(state, initialState).acquired).toEqual({
-        wood: 5,
-        stone: 0,
+        chips: 5,
+        maphica: 0,
       });
     });
 
     it('discards invalid values', () => {
       const state: Partial<AcquisitionState> = {
-        acquired: { wood: 5, stone: NaN },
+        acquired: { chips: 5, maphica: NaN },
       };
 
       const initialState: AcquisitionState = {
         version: CURRENT_VERSION,
         balance: [],
         standingItems: [],
-        acquired: { wood: 0, stone: 0 },
+        acquired: { chips: 0, maphica: 0 },
         history: [],
       };
 
       expect(migrate(state, initialState).acquired).toEqual({
-        wood: 5,
-        stone: 0,
+        chips: 5,
+        maphica: 0,
       });
     });
   });
@@ -177,7 +177,7 @@ describe('migrate', () => {
         {
           id: 'entry-1',
           duration: 60,
-          rewards: [{ resourceId: 'wood', quantity: 5 }],
+          rewards: [{ resourceId: 'chips', quantity: 5 }],
         },
       ];
 
@@ -201,9 +201,9 @@ describe('migrate', () => {
             id: 'entry-1',
             duration: 60,
             rewards: [
-              { resourceId: 'wood', quantity: 5 },
-              { resourceId: 'stone', quantity: NaN },
-              { resourceId: 'iron', quantity: 10 },
+              { resourceId: 'chips', quantity: 5 },
+              { resourceId: 'moonflesh', quantity: NaN },
+              { resourceId: 'maphica', quantity: 10 },
             ],
           },
         ],
@@ -222,8 +222,8 @@ describe('migrate', () => {
           id: 'entry-1',
           duration: 60,
           rewards: [
-            { resourceId: 'wood', quantity: 5 },
-            { resourceId: 'iron', quantity: 10 },
+            { resourceId: 'chips', quantity: 5 },
+            { resourceId: 'maphica', quantity: 10 },
           ],
         },
       ]);

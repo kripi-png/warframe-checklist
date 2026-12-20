@@ -1,4 +1,4 @@
-import type { Cost, Item } from '#lib/data/types.ts';
+import type { AcquisitionPage, Cost, Item, ItemId } from '#lib/data/types.ts';
 import { CURRENT_VERSION } from '#lib/migrations.ts';
 import {
   createWarframeStore,
@@ -6,11 +6,11 @@ import {
 } from '#lib/stores/createWarframeStore.ts';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-const coin = (quantity: number, resourceId: string = 'coin'): Cost[] => [
+const coin = (quantity: number, resourceId: ItemId = 'chips'): Cost[] => [
   { resourceId, quantity },
 ];
 
-const testStoreData = {
+const testStoreData: AcquisitionPage = {
   id: 'test',
   name: 'test',
   sections: [
@@ -18,18 +18,18 @@ const testStoreData = {
       id: 'test-section',
       name: 'testing',
       items: [
-        { itemId: 'test1', cost: coin(10) },
-        { itemId: 'test2', cost: coin(20), amountNeeded: 2 },
-        { itemId: 'warframe-part', cost: coin(20) },
+        { itemId: 'deadnaught', cost: coin(10) },
+        { itemId: 'rho-plant', cost: coin(20), amountNeeded: 2 },
+        { itemId: 'kullervo-neuroptics-blueprint', cost: coin(20) },
       ],
     },
   ],
 };
 
 const items: Item[] = [
-  { id: 'test1', type: 'other' },
-  { id: 'test2', type: 'other' },
-  { id: 'warframe-part', type: 'warframe-part' },
+  { id: 'deadnaught', type: 'other' },
+  { id: 'rho-plant', type: 'other' },
+  { id: 'kullervo-neuroptics-blueprint', type: 'warframe-part' },
 ];
 
 describe('wareframe store', () => {
@@ -50,20 +50,20 @@ describe('wareframe store', () => {
     });
 
     it('method: getItem', () => {
-      expect(store.getSectionItem('test1')?.cost).toHaveLength(1);
+      expect(store.getSectionItem('deadnaught')?.cost).toHaveLength(1);
     });
 
     it('method: getRequiredToComplete', () => {
-      expect(store.getRequiredToComplete('test2', false)).toBe(2);
+      expect(store.getRequiredToComplete('rho-plant', false)).toBe(2);
     });
 
     it('method: getTotalNeeded', () => {
-      expect(store.getTotalNeeded(false)['coin']).toBe(10 + 20 * 2 + 20);
+      expect(store.getTotalNeeded(false)['chips']).toBe(10 + 20 * 2 + 20);
     });
 
     it('method: getTotalNeeded helminth', () => {
-      expect(store.getRequiredToComplete('warframe-part', true)).toBe(2); // with helminth
-      expect(store.getRequiredToComplete('warframe-part', false)).toBe(1); // withouth helminth
+      expect(store.getRequiredToComplete('kullervo-neuroptics-blueprint', true)).toBe(2); // with helminth
+      expect(store.getRequiredToComplete('kullervo-neuroptics-blueprint', false)).toBe(1); // withouth helminth
     });
   });
 
@@ -85,22 +85,22 @@ describe('wareframe store', () => {
       store.addHistory({ id: '1', duration: 60, rewards: coin(60) });
       store.addHistory({ id: '2', duration: 120, rewards: coin(120) });
 
-      expect(store.getTotalAveragePerMinute('coin')).toEqual({
-        resourceId: 'coin',
+      expect(store.getTotalAveragePerMinute('chips')).toEqual({
+        resourceId: 'chips',
         quantity: 60,
       });
     });
   });
 
   it('returns false when there is no history', () => {
-    expect(store.getTotalAveragePerMinute('coin')).toBe(false);
+    expect(store.getTotalAveragePerMinute('chips')).toBe(false);
   });
 
   it('average per minute (integers)', () => {
     store.addHistory({ id: '1', duration: 60, rewards: coin(30) });
     store.addHistory({ id: '2', duration: 120, rewards: coin(120) });
 
-    expect(store.getTotalAveragePerMinute('coin')).toHaveProperty(
+    expect(store.getTotalAveragePerMinute('chips')).toHaveProperty(
       'quantity',
       50,
     );
@@ -110,8 +110,8 @@ describe('wareframe store', () => {
     store.addHistory({ id: '1', duration: 60, rewards: coin(60) });
     store.addHistory({ id: '2', duration: 60, rewards: coin(0) });
 
-    expect(store.getTotalAveragePerMinute('coin')).toEqual({
-      resourceId: 'coin',
+    expect(store.getTotalAveragePerMinute('chips')).toEqual({
+      resourceId: 'chips',
       quantity: 30,
     });
   });

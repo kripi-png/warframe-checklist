@@ -4,6 +4,7 @@ import type {
   Cost,
   HistoryEntry,
   Item,
+  ItemId,
   PageSection,
   SectionItem,
   StandingItem,
@@ -55,12 +56,12 @@ export function createWarframeStore(
       return state.current.version;
     },
 
-    getItem(itemId: string): Item | undefined {
+    getItem(itemId: ItemId): Item | undefined {
       return this.items.find((item) => item.id === itemId);
     },
 
     getSectionItem(
-      itemId: string,
+      itemId: ItemId,
       section?: PageSection,
     ): SectionItem | undefined {
       // if section is defined, search for the item in that section
@@ -77,11 +78,11 @@ export function createWarframeStore(
       return undefined;
     },
 
-    getAcquired(itemId: string) {
+    getAcquired(itemId: ItemId) {
       return state.current.acquired[itemId] ?? 0;
     },
 
-    setAcquired(itemId: string, count: number) {
+    setAcquired(itemId: ItemId, count: number) {
       if (count < 0)
         throw new Error(
           'Cannot set acquired count to a negative value: ' + itemId,
@@ -96,7 +97,7 @@ export function createWarframeStore(
       };
     },
 
-    addAcquired(itemId: string, count: number) {
+    addAcquired(itemId: ItemId, count: number) {
       const acquired = this.getAcquired(itemId);
 
       state.current = {
@@ -108,17 +109,17 @@ export function createWarframeStore(
       };
     },
 
-    isAcquired(itemId: string) {
+    isAcquired(itemId: ItemId) {
       return this.getAcquired(itemId) > 0;
     },
 
-    isCompleted(itemId: string, includeHelminth: boolean) {
+    isCompleted(itemId: ItemId, includeHelminth: boolean) {
       const required = this.getRequiredToComplete(itemId, includeHelminth);
       const owned = this.getAcquired(itemId);
       return owned >= required;
     },
 
-    getRequiredToComplete(itemId: string, includeHelminth: boolean): number {
+    getRequiredToComplete(itemId: ItemId, includeHelminth: boolean): number {
       const isWarframePart = this.getItem(itemId)?.type === 'warframe-part';
 
       // get the higher of the two possible requirements
@@ -146,7 +147,7 @@ export function createWarframeStore(
       state.current = { ...initialState };
     },
 
-    canAfford(itemId: string) {
+    canAfford(itemId: ItemId) {
       const costs = this.getSectionItem(itemId)?.cost;
       if (!costs) return false;
 
@@ -170,7 +171,7 @@ export function createWarframeStore(
       return true;
     },
 
-    purchase(itemId: string, count: number = 1): boolean {
+    purchase(itemId: ItemId, count: number = 1): boolean {
       const item = this.getSectionItem(itemId);
 
       if (!item?.cost || !this.canAfford(itemId)) return false;
@@ -214,7 +215,7 @@ export function createWarframeStore(
     getTotalNeeded(
       includeHelminth: boolean,
       section?: PageSection,
-    ): Record<string, number> {
+    ): Record<ItemId, number> {
       /* Return total costs of all INCOMPLETE items in the store */
       const sections = section ? [section] : this.data.sections;
 
@@ -240,7 +241,7 @@ export function createWarframeStore(
           }
           return acc;
         },
-        {} as Record<string, number>,
+        {} as Record<ItemId, number>
       );
     },
 
@@ -258,7 +259,7 @@ export function createWarframeStore(
       };
     },
 
-    getTotalAveragePerMinute(resourceId: string): Cost | false {
+    getTotalAveragePerMinute(resourceId: ItemId): Cost | false {
       let totalQuantity = 0;
       let totalDuration = 0;
 

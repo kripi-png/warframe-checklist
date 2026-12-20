@@ -1,3 +1,7 @@
+import messages from '../../../messages/en.json';
+
+export type ItemId = keyof typeof messages;
+
 export type ItemType =
   | 'warframe-part'
   | 'weapon-part'
@@ -9,19 +13,19 @@ export type ItemType =
   | 'other';
 
 export interface Item {
-  id: string;
+  id: ItemId;
   type: ItemType;
   amountNeeded?: number; // e.g. for arcanes
   isDrop?: boolean;
 }
 
 export interface Resource {
-  id: string;
+  id: ItemId;
   name: string;
 }
 
 export interface Cost {
-  resourceId: string;
+  resourceId: ItemId;
   quantity: number;
 }
 
@@ -30,7 +34,7 @@ export interface StandingItem extends Cost {
 }
 
 export interface SectionItem {
-  itemId: string;
+  itemId: ItemId;
   cost?: Cost[];
   amountNeeded?: number; // e.g. for helminth needs
 }
@@ -52,7 +56,7 @@ export interface AcquisitionState {
   version: number;
   balance: Cost[];
   standingItems: StandingItem[];
-  acquired: Record<string, number>;
+  acquired: Partial<Record<ItemId, number>>;
   history: HistoryEntry[];
 }
 

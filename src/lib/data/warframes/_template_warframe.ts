@@ -3,7 +3,7 @@ import type { AcquisitionPage, Cost, PageSection } from '../types';
 
 const _resource = (quantity: number): Cost[] => [
   {
-    resourceId: 'resource',
+    resourceId: 'chips',
     quantity,
   },
 ];

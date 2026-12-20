@@ -1,8 +1,8 @@
 <script lang="ts">
 import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import HistoryEntryForm from '../molecules/HistoryEntryForm.svelte';
-import type { Cost } from '#lib/data/types.ts';
-import { itemName, secondsToMinutes } from '#lib/utils.ts';
+import type { Cost, ItemId } from '#lib/data/types.ts';
+import { secondsToMinutes } from '#lib/utils.ts';
 
 import * as Dialog from '#lib/components/ui/dialog/index.js';
 import { Button } from '#lib/components/ui/button/index.js';
@@ -28,7 +28,7 @@ const calculateAverages = (duration: number, rewards: Cost[]): Cost[] => {
   }));
 };
 
-const resourceIds = $derived(
+const resourceIds: ItemId[] = $derived(
   store.data.id === 'incarnon_adapters'
     ? ['pathos-clamp']
     : store.balance.map((cost) => cost.resourceId),

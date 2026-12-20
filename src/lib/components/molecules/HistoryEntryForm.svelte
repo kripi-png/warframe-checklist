@@ -1,6 +1,5 @@
-
 <script lang="ts">
-import type { Cost } from '#lib/data/types.ts';
+import type { Cost, ItemId } from '#lib/data/types.ts';
 import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import { itemName, minutesToSeconds } from '#lib/utils.ts';
 
@@ -9,7 +8,7 @@ import { Label } from '#lib/components/ui/label/index.js';
 import { Button } from '#lib/components/ui/button/index.js';
 
 type Props = {
-  costResourceIds: string[];
+  costResourceIds: ItemId[];
   store: WarframeStore;
 };
 
@@ -17,8 +16,11 @@ let { costResourceIds, store }: Props = $props();
 
 let durationValue = $state('');
 
-let rewardValues = $derived<Record<string, number>>(
-  Object.fromEntries(costResourceIds.map((id) => [id, 0])),
+let rewardValues = $derived<Record<ItemId, number>>(
+  Object.fromEntries(costResourceIds.map((id) => [id, 0])) as Record<
+    ItemId,
+    number
+  >,
 );
 
 $effect(() => {
@@ -32,7 +34,7 @@ $effect(() => {
 const addRun = () => {
   if (Object.values(rewardValues).every((val) => !val)) return;
 
-  const rewards: Cost[] = Object.entries(rewardValues)
+  const rewards: Cost[] = (Object.entries(rewardValues) as [ItemId, number][])
     .filter(([_, quantity]) => quantity > 0)
     .map(([resourceId, quantity]) => ({
       resourceId,
