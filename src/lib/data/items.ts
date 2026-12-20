@@ -1394,19 +1394,19 @@ export const theQuillsItems: Item[] = [
   { id: 'architect', type: 'other' }, // rank 5
 
   // arcanes
-  { id: 'magus-vigor', type: 'arcane', amountNeeded: 10, rankNeeded: 1 },
+  { id: 'magus-vigor', type: 'arcane', amountNeeded: 21, rankNeeded: 1 },
   { id: 'virtuos-null', type: 'arcane', amountNeeded: 10, rankNeeded: 1 },
-  { id: 'magus-husk', type: 'arcane', amountNeeded: 10, rankNeeded: 2 },
+  { id: 'magus-husk', type: 'arcane', amountNeeded: 21, rankNeeded: 2 },
   { id: 'virtuos-tempo', type: 'arcane', amountNeeded: 10, rankNeeded: 2 },
   { id: 'virtuos-fury', type: 'arcane', amountNeeded: 10, rankNeeded: 3 },
-  { id: 'magus-cloud', type: 'arcane', amountNeeded: 10, rankNeeded: 4 },
+  { id: 'magus-cloud', type: 'arcane', amountNeeded: 21, rankNeeded: 4 },
   { id: 'virtuos-strike', type: 'arcane', amountNeeded: 10, rankNeeded: 4 },
-  { id: 'magus-cadence', type: 'arcane', amountNeeded: 10, rankNeeded: 4 },
-  { id: 'magus-replenish', type: 'arcane', amountNeeded: 10, rankNeeded: 4 },
+  { id: 'magus-cadence', type: 'arcane', amountNeeded: 21, rankNeeded: 4 },
+  { id: 'magus-replenish', type: 'arcane', amountNeeded: 21, rankNeeded: 4 },
   { id: 'virtuos-shadow', type: 'arcane', amountNeeded: 10, rankNeeded: 5 },
   { id: 'virtuos-ghost', type: 'arcane', amountNeeded: 10, rankNeeded: 5 },
-  { id: 'magus-elevate', type: 'arcane', amountNeeded: 10, rankNeeded: 5 },
-  { id: 'magus-nourish', type: 'arcane', amountNeeded: 10, rankNeeded: 5 },
+  { id: 'magus-elevate', type: 'arcane', amountNeeded: 21, rankNeeded: 5 },
+  { id: 'magus-nourish', type: 'arcane', amountNeeded: 21, rankNeeded: 5 },
 
   // amps
   { id: 'mote-amp-blueprint', type: 'other', rankNeeded: 0 },
