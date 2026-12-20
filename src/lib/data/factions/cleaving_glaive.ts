@@ -11,7 +11,7 @@ const bug = (resourceId: BugId, quantity: number): Cost => ({
 });
 
 const ranksSection: PageSection = {
-  id: 'tau2Ranks',
+  id: 'tau2_RANKS',
   name: 'Ranks',
   items: [
     // rank 1

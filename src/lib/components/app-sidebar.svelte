@@ -6,6 +6,7 @@ import { Button } from '#lib/components/ui/button/index.js';
 import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import { goto } from '$app/navigation';
+import FactionProgress from './molecules/FactionProgress.svelte';
 
 type Props = {
   warframeStore: WarframeStore;
@@ -47,6 +48,11 @@ const goHome = () => {
       <Sidebar.MenuItem>
         {warframeStore.data.name}
       </Sidebar.MenuItem>
+      {#if warframeStore.isFaction}
+        <Sidebar.MenuItem>
+          <FactionProgress store={warframeStore} />
+        </Sidebar.MenuItem>
+      {/if}
     </Sidebar.Menu>
   </Sidebar.Header>
   <Sidebar.Content>

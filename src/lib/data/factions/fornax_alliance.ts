@@ -11,7 +11,7 @@ const chips = (quantity: number): Cost => ({
 });
 
 const ranksSection: PageSection = {
-  id: 'tau1Ranks',
+  id: 'tau1_RANKS',
   name: 'Ranks',
   items: [
     { itemId: 'curiosity', cost: [standing(5000), chips(10_000)] },

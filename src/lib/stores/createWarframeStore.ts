@@ -298,6 +298,78 @@ export function createWarframeStore(
 
       return [totalAcquired, totalRequired];
     },
+
+    // ------ FACTIONS ------
+    get isFaction() {
+      if (this.standingItems.length === 0) return false;
+      if (!this.data.sections.some((section) => section.id.includes('_RANKS')))
+        return false;
+
+      return true;
+    },
+
+    get rank() {
+      const ranksSection = data.sections.find((section) =>
+        section.id.includes('_RANKS'),
+      );
+
+      const currentRankIndex = ranksSection
+        ? ranksSection.items.findLastIndex((item) =>
+            this.isAcquired(item.itemId),
+          )
+        : -1;
+
+      const nextRankItem = ranksSection?.items[currentRankIndex + 1];
+      const standing =
+        this.balance.find((bal) => bal.resourceId === 'standing')?.quantity ??
+        0;
+
+      const requirements = (nextRankItem?.cost ?? []).map((cost) => ({
+        ...cost,
+        acquired:
+          this.balance
+            .concat(this.standingItems)
+            .find((bal) => bal.resourceId === cost.resourceId)?.quantity ?? 0,
+      }));
+
+      const requiredStanding =
+        requirements.find((cost) => cost.resourceId === 'standing')?.quantity ??
+        0;
+
+      const offerings = requirements.filter(
+        (cost) => cost.resourceId !== 'standing',
+      );
+
+      return {
+        currentRank: currentRankIndex + 1,
+        nextRank: nextRankItem ? currentRankIndex + 2 : null,
+        nextRankItem,
+        progress: standing,
+        requiredStanding,
+        offerings,
+        canRankUp: !!nextRankItem && this.canAfford(nextRankItem.itemId),
+      };
+    },
+    setRank(newRank: number) {
+      const ranksSection = data.sections.find((section) =>
+        section.id.includes('_RANKS'),
+      );
+
+      if (!ranksSection || newRank < 0 || newRank > ranksSection.items.length)
+        return null;
+
+      ranksSection.items.forEach((item, index) => {
+        if (index <= newRank - 1) this.setAcquired(item.itemId, 1);
+        if (index > newRank - 1) this.setAcquired(item.itemId, 0);
+      });
+    },
+    rankUp() {
+      const { canRankUp, nextRankItem } = this.rank;
+
+      if (!canRankUp || !nextRankItem) return;
+
+      this.purchase(nextRankItem.itemId);
+    },
   };
 }
 

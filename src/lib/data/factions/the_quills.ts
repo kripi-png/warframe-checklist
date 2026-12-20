@@ -14,7 +14,7 @@ const shard = (
 });
 
 const ranksSection: PageSection = {
-  id: 'the-quills-ranks',
+  id: 'the-quills_RANKS',
   name: 'Ranks',
   items: [
     // rank 1
