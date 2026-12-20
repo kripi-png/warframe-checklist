@@ -7,6 +7,8 @@ import type { StandingItem } from '#lib/data/types.ts';
 import { settingsStore } from '#lib/stores/UserSettings.ts';
 import { itemName } from '#lib/utils.ts';
 
+const masteryRank = $derived(settingsStore.settings.masteryRank);
+
 type Props = {
   open: boolean;
   factionName: string;
@@ -15,7 +17,6 @@ type Props = {
 
 let { open = $bindable(), factionName, standingItems }: Props = $props();
 
-const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);
 const standingDailyCap = $derived(16_000 + masteryRank * 500);
 
 const totalStanding = $derived(

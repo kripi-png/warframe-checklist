@@ -9,6 +9,8 @@ import { getCircuitRotation } from '#lib/utils.ts';
 
 const checklistStore = getChecklistContext();
 
+const settings = $derived(settingsStore.settings);
+
 let rotation = $state<number | null>(null);
 if (checklistStore.data.id === 'incarnon_adapters') {
   rotation = getCircuitRotation();
@@ -23,13 +25,9 @@ const checklistSections = $derived(
     : checklistStore.data.sections,
 );
 
-const hideCompletedSections = $derived(
-  settingsStore.getSetting('hideCompletedSections'),
-);
-
 const visibleSections = $derived(
   checklistSections.filter((section) =>
-    hideCompletedSections
+    settings.hideCompletedSections
       ? section.items.some(
           (item) => !checklistStore.isCompleted(item.itemId, false),
         )

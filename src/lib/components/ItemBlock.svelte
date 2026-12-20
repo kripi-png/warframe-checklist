@@ -22,22 +22,16 @@ let { section, rotation }: Props = $props();
 
 const checklist = getChecklistContext();
 
-const includeHelminthSacrifice = $derived(
-  settingsStore.getSetting('includeHelminthSacrifice') as boolean,
-);
-
-const hideCompleted = $derived(
-  settingsStore.getSetting('hideCompleted') as boolean,
-);
+const settings = $derived(settingsStore.settings);
 
 let completedCount = $derived(
   section.items.filter((sItem) =>
-    checklist.isCompleted(sItem.itemId, includeHelminthSacrifice),
+    checklist.isCompleted(sItem.itemId, settings.includeHelminthSacrifice),
   ).length,
 );
 
 const isCompleted = $derived(
-  hideCompleted && completedCount === section.items.length,
+  settings.hideCompleted && completedCount === section.items.length,
 );
 
 let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
@@ -52,7 +46,7 @@ onMount(() => (hydrated = true));
       bind:isOpen
       {section}
       {completedCount}
-      accurateCompletion={checklist.getAccurateCompletion(section, includeHelminthSacrifice)}
+      accurateCompletion={checklist.getAccurateCompletion(section, settings.includeHelminthSacrifice)}
       {rotation}
     />
   </Card.Header>
@@ -68,15 +62,15 @@ onMount(() => (hydrated = true));
               {const canAfford = $derived(checklist.canAfford(sectionItem.itemId))}
               {const isItemCompleted = $derived(checklist.isCompleted(
                 sectionItem.itemId,
-                includeHelminthSacrifice
+                settings.includeHelminthSacrifice
               ))}
               {const requiredToComplete = $derived(checklist.getRequiredToComplete(
                 sectionItem.itemId,
-                includeHelminthSacrifice
+                settings.includeHelminthSacrifice
               ))}
               {const acquired = $derived(checklist.getAcquired(item.id))}
 
-              {#if !(hideCompleted && isItemCompleted)}
+              {#if !(settings.hideCompleted && isItemCompleted)}
                 {const canPurchase = $derived(canAfford && !isItemCompleted)}
 
                 <div class="grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]">

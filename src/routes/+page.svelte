@@ -8,6 +8,8 @@ import { FactionStores } from '#lib/stores/FactionStores.ts';
 import { settingsStore } from '#lib/stores/UserSettings.ts';
 import { WarframeStores } from '#lib/stores/WarframeStores.ts';
 
+const settings = $derived(settingsStore.settings);
+
 layout({});
 
 const warframeLinks = [
@@ -48,10 +50,6 @@ onMount(() => {
   hydrated = true;
 });
 
-const includeHelminth = $derived(
-  settingsStore.getSetting('includeHelminthSacrifice') ?? true,
-);
-
 function getProgress(path: string) {
   const store = stores[path];
   if (!store) return 0;
@@ -66,7 +64,10 @@ function getProgress(path: string) {
   let acquired = 0;
 
   for (const id of itemIds) {
-    const required = store.getRequiredToComplete(id, includeHelminth);
+    const required = store.getRequiredToComplete(
+      id,
+      settings.includeHelminthSacrifice,
+    );
     total += required;
     acquired += Math.min(store.getAcquired(id), required);
   }

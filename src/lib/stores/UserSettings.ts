@@ -11,29 +11,33 @@ export type UserSettings = {
 
 export type UserSettingsKey = keyof UserSettings;
 
+type DefaultSettings = Omit<UserSettings, `section_open::${string}`>;
+
+const defaultSettings = {
+  language: 'en',
+  hideCompleted: false,
+  hideCompletedSections: false,
+  includeHelminthSacrifice: true,
+  masteryRank: 30,
+} satisfies DefaultSettings;
+
 export function createSettingsStore() {
-  const initialState: Partial<UserSettings> = {
-    language: 'en',
-    includeHelminthSacrifice: true,
-    masteryRank: 30,
-  };
-  const state = new PersistedState<Partial<UserSettings>>(
+  const state = new PersistedState<UserSettings>(
     'user_settings',
-    initialState,
+    defaultSettings as UserSettings,
   );
 
-  // merge possible new fields
-  state.current = { ...initialState, ...state.current };
+  // Merge new defaults while preserving existing user preferences.
+  state.current = {
+    ...defaultSettings,
+    ...state.current,
+  };
 
   return {
-    getSetting<K extends UserSettingsKey>(key: K): UserSettings[K] | null {
-      return state.current[key] ?? null;
+    get settings(): DefaultSettings {
+      return state.current;
     },
-    removeSetting(key: UserSettingsKey): void {
-      const copy = { ...state.current };
-      delete copy[key];
-      state.current = copy;
-    },
+
     setSetting<K extends UserSettingsKey>(
       key: K,
       value: UserSettings[K],
@@ -43,17 +47,25 @@ export function createSettingsStore() {
         [key]: value,
       };
     },
+
+    removeSetting(key: UserSettingsKey): void {
+      const copy = { ...state.current };
+      delete copy[key];
+      state.current = copy;
+    },
+
     reset(): void {
-      state.current = { ...initialState };
+      state.current = { ...defaultSettings };
     },
 
     isSectionOpen(sectionId: string): boolean {
-      return this.getSetting(`section_open::${sectionId}`) ?? true;
+      return state.current[`section_open::${sectionId}`] ?? true;
     },
+
     toggleSectionOpen(sectionId: string): void {
       const key: `section_open::${string}` = `section_open::${sectionId}`;
 
-      if (this.getSetting(key) === false) {
+      if (state.current[key] === false) {
         this.removeSetting(key);
       } else {
         this.setSetting(key, false);

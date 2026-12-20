@@ -25,12 +25,10 @@ let {
   rotation,
 }: Props = $props();
 
-const includeHelminthSacrifice = $derived(
-  settingsStore.getSetting('includeHelminthSacrifice') as boolean,
-);
+const settings = $derived(settingsStore.settings);
 
 let totalCost = $derived(
-  checklist.getTotalNeeded(includeHelminthSacrifice, section),
+  checklist.getTotalNeeded(settings.includeHelminthSacrifice, section),
 );
 let sectionIndex = $derived(Number(Number(section.id.split('_')[1])));
 let isActiveRotationSection = $derived(rotation && sectionIndex === rotation);

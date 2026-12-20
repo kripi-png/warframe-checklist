@@ -4,7 +4,7 @@ import * as Dialog from '#lib/components/ui/dialog/index.js';
 import { Input } from '#lib/components/ui/input/index.js';
 import { Label } from '#lib/components/ui/label/index.js';
 import * as Switch from '#lib/components/ui/switch/index.js';
-import { settingsStore, type UserSettings } from '#lib/stores/UserSettings.ts';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
 import { itemName } from '#lib/utils.ts';
 
 type Props = {
@@ -13,25 +13,14 @@ type Props = {
 
 let { open = $bindable() }: Props = $props();
 
-const defaultSettings: Partial<UserSettings> = {
-  hideCompleted: false,
-  hideCompletedSections: false,
-  includeHelminthSacrifice: false,
-  masteryRank: 30,
-};
+const settingKeys = [
+  'hideCompleted',
+  'hideCompletedSections',
+  'includeHelminthSacrifice',
+  'masteryRank',
+] as const;
 
-type LocalSettings = typeof defaultSettings;
-
-const settingKeys = Object.keys(defaultSettings) as (keyof LocalSettings)[];
-
-const settings: LocalSettings = $derived(
-  Object.fromEntries(
-    settingKeys.map((key) => [
-      key,
-      settingsStore.getSetting(key) ?? defaultSettings[key],
-    ]),
-  ) as LocalSettings,
-);
+const settings = $derived(settingsStore.settings);
 </script>
 
 <Dialog.Root bind:open>
@@ -45,32 +34,30 @@ const settings: LocalSettings = $derived(
 
     <div class="space-y-5 py-2">
       {#each settingKeys as settingKey}
-        {const value = $derived(settings[settingKey])}
-
         <div class="flex items-center justify-between gap-4">
           <Label for={`setting-${settingKey}`}>
             {itemName(settingKey)}
           </Label>
 
-          {#if typeof value === 'boolean'}
+          {#if typeof settings[settingKey] === 'boolean'}
             <Switch.Root
               id={`setting-${settingKey}`}
-              checked={value}
+              checked={settings[settingKey] as boolean}
               onCheckedChange={(checked) => {
                 settingsStore.setSetting(settingKey, checked);
               }}
             />
-          {:else if typeof value === 'number'}
+          {:else}
             <Input
               id={`setting-${settingKey}`}
               type="number"
               min={0}
-              value={value}
+              value={settings.masteryRank}
               class="w-24 text-right tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               onchange={(e) => {
                 settingsStore.setSetting(
-                  settingKey,
-                  Number(e.currentTarget.value)
+                  'masteryRank',
+                  Number(e.currentTarget.value),
                 );
               }}
             />

@@ -14,12 +14,12 @@ type Props = {
 
 let { warframeStore }: Props = $props();
 
-const includeHelminthSacrifice = $derived(
-  settingsStore.getSetting('includeHelminthSacrifice') as boolean,
-);
+const settings = $derived(settingsStore.settings);
 
 const totalNeeded: Record<ItemId, number> = $derived.by(() => {
-  const needed = warframeStore.getTotalNeeded(includeHelminthSacrifice);
+  const needed = warframeStore.getTotalNeeded(
+    settings.includeHelminthSacrifice,
+  );
   for (const resource in needed) {
     needed[resource as ItemId] -=
       warframeStore.balance
@@ -55,7 +55,7 @@ const estimatedTimes = $derived.by(() => {
   }, {});
 });
 
-const masteryRank = $derived(settingsStore.getSetting('masteryRank') ?? 1);
+const masteryRank = $derived(settings.masteryRank);
 const dailyStandingCap = $derived(16_000 + masteryRank * 500);
 const days = $derived(totalNeeded['standing'] / dailyStandingCap);
 </script>

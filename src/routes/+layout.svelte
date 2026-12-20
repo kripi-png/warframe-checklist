@@ -12,7 +12,11 @@ import { setLocale } from '../paraglide/runtime';
 let { children } = $props();
 const slots = initLayout();
 
-setLocale(settingsStore.getSetting('language') ?? 'en');
+const settings = $derived(settingsStore.settings);
+
+$effect(() => {
+  setLocale(settings.language);
+});
 
 let sidebarOpen = $derived(page.url.pathname !== '/');
 </script>
