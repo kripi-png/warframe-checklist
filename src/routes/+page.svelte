@@ -29,8 +29,10 @@ const warframeLinks = [
 ] as const;
 
 const factionLinks = [
-  ['fornax_alliance', 'Fornax Alliance'],
-  ['cleaving_glaive', 'Cleaving Glaive'],
+  // ['ostron', 'Ostron'],
+  ['the-quills', 'The Quills'],
+  ['fornax-alliance', 'Fornax Alliance'],
+  ['cleaving-glaive', 'Cleaving Glaive'],
 ] as const;
 
 const miscellaneousLinks = [

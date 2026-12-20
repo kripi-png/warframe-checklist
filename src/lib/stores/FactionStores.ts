@@ -1,7 +1,25 @@
-import { factionTau1Items, factionTau2Items } from '#lib/data/items.ts';
+import {
+  factionTau1Items,
+  factionTau2Items,
+  theQuillsItems,
+} from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
 import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
+import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
+
+export const theQuillsStore = createWarframeStore(
+  'the-quills',
+  theQuillsPage,
+  theQuillsItems,
+  [{ resourceId: 'standing', quantity: 0 }],
+  [
+    { resourceId: 'intact-sentient-core', quantity: 0, standing: 250 },
+    { resourceId: 'exceptional-sentient-core', quantity: 0, standing: 750 },
+    { resourceId: 'flawless-sentient-core', quantity: 0, standing: 1500 },
+    { resourceId: 'narmer-isoplast', quantity: 0, standing: 2000 },
+  ],
+);
 
 export const fornaxAllianceStore = createWarframeStore(
   'tau1',
@@ -36,6 +54,7 @@ export const cleavingGlaiveStore = createWarframeStore(
 );
 
 export const FactionStores: Record<string, WarframeStore> = {
-  fornax_alliance: fornaxAllianceStore,
-  cleaving_glaive: cleavingGlaiveStore,
+  'the-quills': theQuillsStore,
+  'fornax-alliance': fornaxAllianceStore,
+  'cleaving-glaive': cleavingGlaiveStore,
 };

@@ -1235,3 +1235,66 @@ export const factionTau2Items: Item[] = [
   { id: 'primary-darkshot', type: 'arcane', amountNeeded: 21 },
   { id: 'entomologist-honoria', type: 'other' },
 ];
+
+export const theQuillsItems: Item[] = [
+  { id: 'mote', type: 'other' }, // rank 1
+  { id: 'observer', type: 'other' }, // rank 2
+  { id: 'adherent', type: 'other' }, // rank 3
+  { id: 'insrument', type: 'other' }, // rank 4
+  { id: 'architect', type: 'other' }, // rank 5
+
+  // arcanes
+  { id: 'magus-vigor', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-null', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-husk', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-tempo', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-fury', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-cloud', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-strike', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-cadence', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-replenish', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-shadow', type: 'arcane', amountNeeded: 10 },
+  { id: 'virtuos-ghost', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-elevate', type: 'arcane', amountNeeded: 10 },
+  { id: 'magus-nourish', type: 'arcane', amountNeeded: 10 },
+
+  // amps
+  { id: 'mote-amp-blueprint', type: 'other' },
+  { id: 'raplak-prism-blueprint', type: 'other' },
+  { id: 'pencha-scaffold-blueprint', type: 'other' },
+  { id: 'clapkra-brace-blueprint', type: 'other' },
+  { id: 'shwaak-prism-blueprint', type: 'other' },
+  { id: 'shraksun-scaffold-blueprint', type: 'other' },
+  { id: 'juttni-brace-blueprint', type: 'other' },
+  { id: 'granmu-prism-blueprint', type: 'other' },
+  { id: 'klebrik-scaffold-blueprint', type: 'other' },
+  { id: 'lohrin-brace-blueprint', type: 'other' },
+  { id: 'rahn-prism-blueprint', type: 'other' },
+  { id: 'phahd-scaffold-blueprint', type: 'other' },
+  { id: 'anspatha-brace-blueprint', type: 'other' },
+
+  // other
+  { id: 'ceno-cuirass-blueprint', type: 'other' },
+  { id: 'ceno-apparel-blueprint', type: 'other' },
+  { id: 'vahd-cuirass-blueprint', type: 'other' },
+  { id: 'vahd-apparel-blueprint', type: 'other' },
+  { id: 'quills-mote-sigil', type: 'other' },
+  { id: 'ceno-pauldrons-blueprint', type: 'other' },
+  { id: 'vahd-pauldrons-blueprint', type: 'other' },
+  { id: 'quills-observer-sigil', type: 'other' },
+  { id: 'ceno-greaves-blueprint', type: 'other' },
+  { id: 'vahd-greaves-blueprint', type: 'other' },
+  { id: 'quills-adherent-sigil', type: 'other' },
+  { id: 'ceno-helmet-blueprint', type: 'other' },
+  { id: 'vahd-mask-blueprint', type: 'other' },
+  { id: 'glowing-sentient-core', type: 'other' },
+  { id: 'eidolon-relic', type: 'other' },
+  { id: 'quills-instrument-sigil', type: 'other' },
+  { id: 'cetus-wisp', type: 'other' },
+  { id: 'agkani-stone', type: 'other' },
+  { id: 'hood-display-black', type: 'other' },
+  { id: 'hood-display-teal', type: 'other' },
+  { id: 'hood-display-grey', type: 'other' },
+  { id: 'onkkos-command-post-scene', type: 'other' },
+  { id: 'quills-architect-sigil', type: 'other' },
+];
