@@ -1,12 +1,22 @@
 import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
 import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
+import { ostronPage } from '#lib/data/factions/ostron.ts';
 import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
 import {
   factionTau1Items,
   factionTau2Items,
+  ostronItems,
   theQuillsItems,
 } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
+
+export const ostronStore = createWarframeStore(
+  'ostron',
+  ostronPage,
+  ostronItems,
+  [{ resourceId: 'standing', quantity: 0 }],
+  [],
+);
 
 export const theQuillsStore = createWarframeStore(
   'the-quills',
@@ -54,6 +64,7 @@ export const cleavingGlaiveStore = createWarframeStore(
 );
 
 export const FactionStores: Record<string, WarframeStore> = {
+  ostron: ostronStore,
   'the-quills': theQuillsStore,
   'fornax-alliance': fornaxAllianceStore,
   'cleaving-glaive': cleavingGlaiveStore,

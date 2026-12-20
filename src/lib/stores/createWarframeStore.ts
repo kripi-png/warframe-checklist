@@ -301,7 +301,6 @@ export function createWarframeStore(
 
     // ------ FACTIONS ------
     get isFaction() {
-      if (this.standingItems.length === 0) return false;
       if (!this.data.sections.some((section) => section.id.includes('_RANKS')))
         return false;
 
