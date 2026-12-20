@@ -3,6 +3,7 @@ import { PersistedState } from 'runed';
 export type UserSettings = {
   language: 'en';
   hideCompleted: boolean;
+  hideCompletedSections: boolean;
   includeHelminthSacrifice: boolean;
   masteryRank: number;
   [key: `section_open::${string}`]: boolean;

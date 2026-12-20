@@ -4,7 +4,7 @@ import * as Dialog from '#lib/components/ui/dialog/index.js';
 import { Input } from '#lib/components/ui/input/index.js';
 import { Label } from '#lib/components/ui/label/index.js';
 import * as Switch from '#lib/components/ui/switch/index.js';
-import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { settingsStore, type UserSettings } from '#lib/stores/UserSettings.ts';
 import { itemName } from '#lib/utils.ts';
 
 type Props = {
@@ -13,8 +13,9 @@ type Props = {
 
 let { open = $bindable() }: Props = $props();
 
-const defaultSettings = {
+const defaultSettings: Partial<UserSettings> = {
   hideCompleted: false,
+  hideCompletedSections: false,
   includeHelminthSacrifice: false,
   masteryRank: 30,
 };

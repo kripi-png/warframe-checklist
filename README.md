@@ -35,7 +35,6 @@ pnpm run dev
 
 #### Factions:
 
-- the quills
 - ostron
 - solaris united
 - vox solaris
