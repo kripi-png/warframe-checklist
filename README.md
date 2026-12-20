@@ -27,7 +27,6 @@ pnpm run dev
 - tooltip functionality (notes for parts, custom resources for Honoria)
   - hunhow's honoria section
 - wiki links (maybe ctrl-click)
-- section completion percentage should use total needed & total acquired instead of completion count for better accuracy
 - merge all acquirements into one table that is shared between stores
   - some arcanes, for instance, are available at multiple vendors
 

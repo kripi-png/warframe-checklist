@@ -14,12 +14,14 @@ type Props = {
   section: PageSection;
   isOpen: boolean;
   completedCount: number;
+  accurateCompletion: [number, number];
   rotation: number | null;
 };
 let {
   section,
   completedCount,
   isOpen = $bindable(),
+  accurateCompletion,
   rotation,
 }: Props = $props();
 
@@ -100,7 +102,7 @@ const handleOpenToggle = () => {
 
   <Progress
     value={section.items.length > 0
-      ? (completedCount / section.items.length) * 100
+      ? (accurateCompletion[0] / accurateCompletion[1]) * 100
       : 0}
     class="h-1.5"
   />

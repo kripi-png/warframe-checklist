@@ -52,6 +52,7 @@ onMount(() => (hydrated = true));
       bind:isOpen
       {section}
       {completedCount}
+      accurateCompletion={checklist.getAccurateCompletion(section, includeHelminthSacrifice)}
       {rotation}
     />
   </Card.Header>

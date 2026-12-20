@@ -281,6 +281,23 @@ export function createWarframeStore(
         quantity: totalQuantity / (totalDuration / 60),
       };
     },
+
+    getAccurateCompletion(
+      section: PageSection,
+      includeHelminth: boolean,
+    ): [number, number] {
+      const totalAcquired = section.items.reduce(
+        (acc, cur) => acc + this.getAcquired(cur.itemId),
+        0,
+      );
+      const totalRequired = section.items.reduce(
+        (acc, cur) =>
+          acc + this.getRequiredToComplete(cur.itemId, includeHelminth),
+        0,
+      );
+
+      return [totalAcquired, totalRequired];
+    },
   };
 }
 
