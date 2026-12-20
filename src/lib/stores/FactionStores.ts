@@ -1,12 +1,12 @@
+import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
+import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
+import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
 import {
   factionTau1Items,
   factionTau2Items,
   theQuillsItems,
 } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
-import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
-import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
-import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
 
 export const theQuillsStore = createWarframeStore(
   'the-quills',

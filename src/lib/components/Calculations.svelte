@@ -1,12 +1,12 @@
 <script lang="ts">
+import * as Card from '#lib/components/ui/card/index.js';
+import Separator from '#lib/components/ui/separator/separator.svelte';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import type { ItemId } from '#lib/data/types.ts';
+import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import { settingsStore } from '#lib/stores/UserSettings.ts';
 import { itemName } from '#lib/utils.ts';
-import * as Card from '#lib/components/ui/card/index.js';
-import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-import Separator from '#lib/components/ui/separator/separator.svelte';
-import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import Colored from './molecules/Colored.svelte';
-import type { ItemId } from '#lib/data/types.ts';
 
 type Props = {
   warframeStore: WarframeStore;

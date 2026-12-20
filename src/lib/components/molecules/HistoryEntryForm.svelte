@@ -1,11 +1,10 @@
 <script lang="ts">
+import { Button } from '#lib/components/ui/button/index.js';
+import { Input } from '#lib/components/ui/input/index.js';
+import { Label } from '#lib/components/ui/label/index.js';
 import type { Cost, ItemId } from '#lib/data/types.ts';
 import type { WarframeStore } from '#lib/stores/createWarframeStore.ts';
 import { itemName, minutesToSeconds } from '#lib/utils.ts';
-
-import { Input } from '#lib/components/ui/input/index.js';
-import { Label } from '#lib/components/ui/label/index.js';
-import { Button } from '#lib/components/ui/button/index.js';
 
 type Props = {
   costResourceIds: ItemId[];

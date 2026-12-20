@@ -1,6 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import type { AcquisitionState } from '#lib/data/types.ts';
 import { CURRENT_VERSION, migrate } from '#lib/migrations.ts';
-import { describe, expect, it } from 'vitest';
 
 describe('migrate', () => {
   it.each([undefined, 1, 2, CURRENT_VERSION])(

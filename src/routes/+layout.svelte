@@ -1,13 +1,13 @@
 <script lang="ts">
 import '../app.css';
-import { page } from '$app/state';
 import favicon from '#lib/assets/favicon.svg';
-import { initLayout } from '#lib/layout.svelte.ts';
-import { setLocale } from '../paraglide/runtime';
-import { settingsStore } from '#lib/stores/UserSettings.ts';
-import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 import Placeholder from '#lib/components/molecules/Placeholder.svelte';
+import * as Sidebar from '#lib/components/ui/sidebar/index.js';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import { initLayout } from '#lib/layout.svelte.ts';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { page } from '$app/state';
+import { setLocale } from '../paraglide/runtime';
 
 let { children } = $props();
 const slots = initLayout();

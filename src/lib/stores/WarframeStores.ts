@@ -1,3 +1,4 @@
+import { incaronAdapterPage } from '#lib/data/incarnon_adapters.ts';
 import {
   citrineItems,
   dagathItems,
@@ -16,23 +17,22 @@ import {
   urielItems,
   vorunaItems,
 } from '#lib/data/items.ts';
-import { createWarframeStore, type WarframeStore } from './createWarframeStore';
+import { praghasaPage } from '#lib/data/taubound_praghasa.ts';
 import { citrinePage } from '#lib/data/warframes/citrine.ts';
+import { dagathPage } from '#lib/data/warframes/dagath.ts';
+import { dantePage } from '#lib/data/warframes/dante.ts';
 import { folliePage } from '#lib/data/warframes/follie.ts';
 import { jadePage } from '#lib/data/warframes/jade.ts';
 import { koumeiPage } from '#lib/data/warframes/koumei.ts';
+import { kullervoPage } from '#lib/data/warframes/kullervo.ts';
 import { narinPage } from '#lib/data/warframes/narin.ts';
 import { nokkoPage } from '#lib/data/warframes/nokko.ts';
 import { oraxiaPage } from '#lib/data/warframes/oraxia.ts';
 import { orionSiriusPage } from '#lib/data/warframes/sirius_orion.ts';
 import { templePage } from '#lib/data/warframes/temple.ts';
-import { vorunaPage } from '#lib/data/warframes/voruna.ts';
-import { kullervoPage } from '#lib/data/warframes/kullervo.ts';
 import { urielPage } from '#lib/data/warframes/uriel.ts';
-import { dantePage } from '#lib/data/warframes/dante.ts';
-import { dagathPage } from '#lib/data/warframes/dagath.ts';
-import { incaronAdapterPage } from '#lib/data/incarnon_adapters.ts';
-import { praghasaPage } from '#lib/data/taubound_praghasa.ts';
+import { vorunaPage } from '#lib/data/warframes/voruna.ts';
+import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 
 export const praghasaStore = createWarframeStore(
   'praghasa',

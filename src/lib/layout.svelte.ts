@@ -1,5 +1,5 @@
 // https://github.com/sveltejs/kit/issues/627#issuecomment-3121655646
-import { getContext, setContext, type Snippet } from 'svelte';
+import { getContext, type Snippet, setContext } from 'svelte';
 
 const key = Symbol('layout-slots');
 

@@ -1,10 +1,10 @@
+import { beforeEach, describe, expect, it } from 'vitest';
 import type { AcquisitionPage, Cost, Item, ItemId } from '#lib/data/types.ts';
 import { CURRENT_VERSION } from '#lib/migrations.ts';
 import {
   createWarframeStore,
   type WarframeStore,
 } from '#lib/stores/createWarframeStore.ts';
-import { beforeEach, describe, expect, it } from 'vitest';
 
 const coin = (quantity: number, resourceId: ItemId = 'chips'): Cost[] => [
   { resourceId, quantity },
@@ -62,8 +62,12 @@ describe('wareframe store', () => {
     });
 
     it('method: getTotalNeeded helminth', () => {
-      expect(store.getRequiredToComplete('kullervo-neuroptics-blueprint', true)).toBe(2); // with helminth
-      expect(store.getRequiredToComplete('kullervo-neuroptics-blueprint', false)).toBe(1); // withouth helminth
+      expect(
+        store.getRequiredToComplete('kullervo-neuroptics-blueprint', true),
+      ).toBe(2); // with helminth
+      expect(
+        store.getRequiredToComplete('kullervo-neuroptics-blueprint', false),
+      ).toBe(1); // withouth helminth
     });
   });
 

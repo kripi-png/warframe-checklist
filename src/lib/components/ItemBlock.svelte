@@ -1,17 +1,17 @@
 <script lang="ts">
 import { onMount } from 'svelte';
-import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { Button } from '#lib/components/ui/button/index.js';
+import * as Card from '#lib/components/ui/card/index.js';
+import * as Checkbox from '#lib/components/ui/checkbox/index.js';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
 import { getChecklistContext } from '#lib/context/checklist.ts';
+import type { PageSection } from '#lib/data/types.ts';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
 import { itemName } from '#lib/utils.ts';
 import BlockTitleArea from './BlockTitleArea.svelte';
 import Colored from './molecules/Colored.svelte';
 import InputWithButtons from './molecules/InputWithButtons.svelte';
 import Placeholder from './molecules/Placeholder.svelte';
-import { Button } from '#lib/components/ui/button/index.js';
-import * as Card from '#lib/components/ui/card/index.js';
-import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-import * as Checkbox from '#lib/components/ui/checkbox/index.js';
-import type { PageSection } from '#lib/data/types.ts';
 
 type Props = {
   section: PageSection;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { WarframeStores } from '#lib/stores/WarframeStores.ts';
 import { CURRENT_VERSION } from '#lib/migrations.ts';
+import { WarframeStores } from '#lib/stores/WarframeStores.ts';
 import { itemName } from '#lib/utils.ts';
 
 describe('warframe stores', () => {

@@ -1,6 +1,6 @@
 <script lang="ts">
-import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 import * as Card from '#lib/components/ui/card/index.js';
+import { Skeleton } from '#lib/components/ui/skeleton/index.js';
 
 let { count = 4 }: { count?: number } = $props();
 

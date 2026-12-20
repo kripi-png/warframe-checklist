@@ -1,3 +1,4 @@
+import { PersistedState } from 'runed';
 import type {
   AcquisitionPage,
   AcquisitionState,
@@ -9,7 +10,6 @@ import type {
   SectionItem,
   StandingItem,
 } from '#lib/data/types.ts';
-import { PersistedState } from 'runed';
 import { CURRENT_VERSION, migrate } from '#lib/migrations.ts';
 
 export function createWarframeStore(
@@ -241,7 +241,7 @@ export function createWarframeStore(
           }
           return acc;
         },
-        {} as Record<ItemId, number>
+        {} as Record<ItemId, number>,
       );
     },
 

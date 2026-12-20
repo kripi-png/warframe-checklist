@@ -34,7 +34,6 @@ pnpm run dev
 - ? input field for using standing items
   - "use max" to set maximum usable amount (without waste) to the field
 
-
 #### Factions:
 
 - the quills

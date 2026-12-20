@@ -1,12 +1,11 @@
 <script lang="ts">
-import { settingsStore } from '#lib/stores/UserSettings.ts';
-import { itemName } from '#lib/utils.ts';
-
+import { Button } from '#lib/components/ui/button/index.js';
 import * as Dialog from '#lib/components/ui/dialog/index.js';
-import * as Switch from '#lib/components/ui/switch/index.js';
 import { Input } from '#lib/components/ui/input/index.js';
 import { Label } from '#lib/components/ui/label/index.js';
-import { Button } from '#lib/components/ui/button/index.js';
+import * as Switch from '#lib/components/ui/switch/index.js';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { itemName } from '#lib/utils.ts';
 
 type Props = {
   open: boolean;

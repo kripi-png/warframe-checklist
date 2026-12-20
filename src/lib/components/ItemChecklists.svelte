@@ -1,9 +1,9 @@
 <script lang="ts">
+import { BalancedMasonryGrid as MasonryGrid } from '@masonry-grid/svelte';
 import ItemBlock from '#lib/components/ItemBlock.svelte';
 import ItemBlockFrame from '#lib/components/ItemBlockFrame.svelte';
 import { getChecklistContext } from '#lib/context/checklist.ts';
 import { getCircuitRotation } from '#lib/utils.ts';
-import { BalancedMasonryGrid as MasonryGrid } from '@masonry-grid/svelte';
 
 const checklistStore = getChecklistContext();
 

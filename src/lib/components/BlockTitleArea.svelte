@@ -1,13 +1,13 @@
 <script lang="ts">
-import ChevronUp from '@lucide/svelte/icons/chevron-up';
 import ChevronDown from '@lucide/svelte/icons/chevron-down';
-import { settingsStore } from '#lib/stores/UserSettings.ts';
-import { getChecklistContext } from '#lib/context/checklist.ts';
-import { getRotationStartDate, itemName } from '#lib/utils.ts';
-import * as Tooltip from '#lib/components/ui/tooltip/index.js';
-import { Progress } from '#lib/components/ui/progress/index.js';
+import ChevronUp from '@lucide/svelte/icons/chevron-up';
 import { Button } from '#lib/components/ui/button/index.js';
+import { Progress } from '#lib/components/ui/progress/index.js';
+import * as Tooltip from '#lib/components/ui/tooltip/index.js';
+import { getChecklistContext } from '#lib/context/checklist.ts';
 import type { PageSection } from '#lib/data/types.ts';
+import { settingsStore } from '#lib/stores/UserSettings.ts';
+import { getRotationStartDate, itemName } from '#lib/utils.ts';
 
 const checklist = getChecklistContext();
 type Props = {
