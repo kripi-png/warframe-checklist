@@ -4,6 +4,7 @@ export type UserSettings = {
   language: 'en';
   hideCompleted: boolean;
   hideCompletedSections: boolean;
+  lockedDisplayState: 'highlighted' | 'hidden' | 'off';
   includeHelminthSacrifice: boolean;
   masteryRank: number;
   [key: `section_open::${string}`]: boolean;
@@ -17,6 +18,7 @@ const defaultSettings = {
   language: 'en',
   hideCompleted: false,
   hideCompletedSections: false,
+  lockedDisplayState: 'highlighted',
   includeHelminthSacrifice: true,
   masteryRank: 30,
 } satisfies DefaultSettings;

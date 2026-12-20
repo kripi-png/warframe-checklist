@@ -73,12 +73,14 @@ onMount(() => (hydrated = true));
               ))}
               {const acquired = $derived(checklist.getAcquired(item.id))}
 
-              {#if !(settings.hideCompleted && isItemCompleted)}
+              {const isVisible = $derived(!(settings.lockedDisplayState === "hidden" && locked) && !(settings.hideCompleted && isItemCompleted))}
+
+              {#if isVisible}
                 {const canPurchase = $derived(canAfford && !isItemCompleted)}
 
                 <div class={[
                   "grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]",
-                  { "bg-destructive/10 text-destructive": locked }
+                  { "bg-destructive/10 text-destructive": locked && settings.lockedDisplayState === "highlighted" }
                 ]}>
                   <!-- ITEM NAME AND COMPLETION -->
                   <div class="flex min-w-0 items-center gap-2">
@@ -104,6 +106,9 @@ onMount(() => (hydrated = true));
                         <span class="text-wrap">
                           {itemName(sectionItem.itemId)}
                         </span>
+                        {#if locked && !isItemCompleted}
+                          <span>- Requires: Rank {item.rankNeeded}</span>
+                        {/if}
                       </div>
 
                       <!-- RESOURCE COST -->
