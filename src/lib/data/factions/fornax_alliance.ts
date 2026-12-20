@@ -26,10 +26,10 @@ const takkatammaSection: PageSection = {
   id: 'takkatamma',
   name: 'Takkatamma',
   items: [
-    { itemId: 'brysko-blueprint', cost: [standing(50_000)] },
     { itemId: 'brysko-chassis-blueprint', cost: [standing(20_000)] },
     { itemId: 'brysko-neuroptics-blueprint', cost: [standing(20_000)] },
     { itemId: 'brysko-systems-blueprint', cost: [standing(20_000)] },
+    { itemId: 'brysko-blueprint', cost: [standing(50_000)] },
     { itemId: 'laryndes-front-row-honoria', cost: [standing(50_000)] },
     { itemId: 'of-fornax-honoria', cost: [standing(50_000)] },
   ],
@@ -130,7 +130,6 @@ const vyathanSection: PageSection = {
   id: 'vyathan',
   name: 'Vyathan',
   items: [
-    { itemId: 'clocked-in-honoria', cost: [standing(50_000)] },
     { itemId: 'dabormu-blueprint', cost: [standing(15_000)] },
     { itemId: 'dabormu-blade-blueprint', cost: [standing(5_000)] },
     { itemId: 'dabormu-handle-blueprint', cost: [standing(5_000)] },
@@ -141,6 +140,7 @@ const vyathanSection: PageSection = {
     { itemId: 'vondar-barrel-blueprint', cost: [standing(5_000)] },
     { itemId: 'vondar-receiver-blueprint', cost: [standing(5_000)] },
     { itemId: 'vondar-stock-blueprint', cost: [standing(5_000)] },
+    { itemId: 'clocked-in-honoria', cost: [standing(50_000)] },
   ],
 };
 

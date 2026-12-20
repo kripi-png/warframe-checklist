@@ -17,6 +17,7 @@ export interface Item {
   type: ItemType;
   amountNeeded?: number; // e.g. for arcanes
   isDrop?: boolean;
+  rankNeeded?: number; // for faction items
 }
 
 export interface Resource {

@@ -36,6 +36,8 @@ const isCompleted = $derived(
 
 let isOpen = $derived(settingsStore.isSectionOpen(section.id) && !isCompleted);
 
+const rank = $derived(checklist.rank.currentRank);
+
 let hydrated = $state(false);
 onMount(() => (hydrated = true));
 </script>
@@ -60,6 +62,7 @@ onMount(() => (hydrated = true));
 
             {#if item}
               {const canAfford = $derived(checklist.canAfford(sectionItem.itemId))}
+              {const locked = $derived(item.rankNeeded && item.rankNeeded > rank)}
               {const isItemCompleted = $derived(checklist.isCompleted(
                 sectionItem.itemId,
                 settings.includeHelminthSacrifice
@@ -73,7 +76,10 @@ onMount(() => (hydrated = true));
               {#if !(settings.hideCompleted && isItemCompleted)}
                 {const canPurchase = $derived(canAfford && !isItemCompleted)}
 
-                <div class="grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]">
+                <div class={[
+                  "grid grid-cols-1 items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto]",
+                  { "bg-destructive/10 text-destructive": locked }
+                ]}>
                   <!-- ITEM NAME AND COMPLETION -->
                   <div class="flex min-w-0 items-center gap-2">
                     <Checkbox.Root
