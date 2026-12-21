@@ -3,12 +3,14 @@ import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
 import { ostronPage } from '#lib/data/factions/ostron.ts';
 import { solarisUnitedPage } from '#lib/data/factions/solaris_united.ts';
 import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
+import { ventkidsPage } from '#lib/data/factions/ventkids.ts';
 import {
   factionTau1Items,
   factionTau2Items,
   ostronItems,
   solarisUnitedItems,
   theQuillsItems,
+  ventkidItems,
 } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 
@@ -79,8 +81,16 @@ export const solarisUnitedStore = createWarframeStore(
   ],
 );
 
+export const ventkidsStore = createWarframeStore(
+  'ventkids',
+  ventkidsPage,
+  ventkidItems,
+  [{ resourceId: 'standing', quantity: 0 }],
+);
+
 export const FactionStores: Record<string, WarframeStore> = {
   'solaris-united': solarisUnitedStore,
+  ventkids: ventkidsStore,
   ostron: ostronStore,
   'the-quills': theQuillsStore,
   'fornax-alliance': fornaxAllianceStore,
