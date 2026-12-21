@@ -30,6 +30,7 @@ const warframeLinks = [
 ] as const;
 
 const factionLinks = [
+  ['solaris-united', 'Solaris United'],
   ['ostron', 'Ostron'],
   ['the-quills', 'The Quills'],
   ['fornax-alliance', 'Fornax Alliance'],

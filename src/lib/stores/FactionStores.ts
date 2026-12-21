@@ -1,11 +1,13 @@
 import { tau2Page } from '#lib/data/factions/cleaving_glaive.ts';
 import { tau1Page } from '#lib/data/factions/fornax_alliance.ts';
 import { ostronPage } from '#lib/data/factions/ostron.ts';
+import { solarisUnitedPage } from '#lib/data/factions/solaris_united.ts';
 import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
 import {
   factionTau1Items,
   factionTau2Items,
   ostronItems,
+  solarisUnitedItems,
   theQuillsItems,
 } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
@@ -63,7 +65,22 @@ export const cleavingGlaiveStore = createWarframeStore(
   ],
 );
 
+export const solarisUnitedStore = createWarframeStore(
+  'solarisUnited',
+  solarisUnitedPage,
+  solarisUnitedItems,
+  [{ resourceId: 'standing', quantity: 0 }],
+  [
+    { resourceId: 'training-bond', quantity: 0, standing: 100 },
+    { resourceId: 'shelter-bond', quantity: 0, standing: 200 },
+    { resourceId: 'medical-bond', quantity: 0, standing: 300 },
+    { resourceId: 'advances-bond', quantity: 0, standing: 400 },
+    { resourceId: 'familial-bond', quantity: 0, standing: 500 },
+  ],
+);
+
 export const FactionStores: Record<string, WarframeStore> = {
+  'solaris-united': solarisUnitedStore,
   ostron: ostronStore,
   'the-quills': theQuillsStore,
   'fornax-alliance': fornaxAllianceStore,

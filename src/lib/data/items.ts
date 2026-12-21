@@ -1448,3 +1448,148 @@ export const theQuillsItems: Item[] = [
   { id: 'onkkos-command-post-scene', type: 'other', rankNeeded: 5 },
   { id: 'quills-architect-sigil', type: 'cosmetic', rankNeeded: 5 },
 ];
+
+export const solarisUnitedItems: Item[] = [
+  { id: 'outworlder', type: 'other' }, // rank 1
+  { id: 'rapscallion', type: 'other' }, // rank 2
+  { id: 'doer', type: 'other' }, // rank 3
+  { id: 'cove', type: 'other' }, // rank 4
+  { id: 'old-mate', type: 'other' }, // rank 5
+
+  // rude zuud
+  { id: 'catchmoon-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'tombfinger-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'rattleguts-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'gaze-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'ramble-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'lovetap-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'deepbreath-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'slap-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'haymaker-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'gibber-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'brash-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'shrewd-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'bellows-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'zip-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'bashrack-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'slapneedle-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'sparkfire-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'swiftfire-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'steadyslam-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'tremor-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'stitch-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'zipneedle-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'thunderdrum-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'zipfire-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'splat-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'killstream-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'ramflare-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'flutterfire-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'pax-soar', type: 'other', rankNeeded: 5 },
+  { id: 'pax-charge', type: 'other', rankNeeded: 5 },
+  { id: 'pax-bolt', type: 'other', rankNeeded: 5 },
+  { id: 'pax-seeker', type: 'other', rankNeeded: 5 },
+  { id: 'solaris-armor-set', type: 'other', rankNeeded: 5 },
+
+  // legs
+  { id: 'drimper-bracket-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'tian-bracket-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'para-moa-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'drex-core-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'trux-gyro-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'lambeo-moa-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'krisys-core-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'jonsin-bracket-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'harpen-gyro-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'oloro-moa-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'alcrom-core-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'gauth-bracket-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'aegron-gyro-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'nychus-moa-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'munit-gyro-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'hona-bracket-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'hextra-gyro-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'lehan-core-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'phazor-gyro-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'atheca-gyro-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'tyli-gyro-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'cryotra-blueprint', type: 'other', rankNeeded: 5 },
+  { id: 'tazicor-blueprint', type: 'other', rankNeeded: 5 },
+  { id: 'vulcax-blueprint', type: 'other', rankNeeded: 5 },
+  { id: 'helstrum-blueprint', type: 'other', rankNeeded: 5 },
+
+  // the business
+  { id: 'tranq-rifle', type: 'other', rankNeeded: 0 },
+  { id: 'pobbers-echo-lure', type: 'other', rankNeeded: 0 },
+  { id: 'shockprod-fishing-spear', type: 'other', rankNeeded: 0 },
+  { id: 'virmink-echo-lure', type: 'other', rankNeeded: 1 },
+  { id: 'sapcaddy-trophy-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'echowinder-trophy-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'brickie-trophy-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'scrubber-trophy-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'tink-trophy-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'sawgaw-echo-lure', type: 'other', rankNeeded: 2 },
+  { id: 'eye-eye-trophy-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'kriller-trophy-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'recaster-trophy-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'bolarola-echo-lure', type: 'other', rankNeeded: 3 },
+  { id: 'reinforced-bond', type: 'other', rankNeeded: 3 },
+  { id: 'aerial-bond', type: 'other', rankNeeded: 3 },
+  { id: 'momentous-bond', type: 'other', rankNeeded: 3 },
+  { id: 'tenacious-bond', type: 'other', rankNeeded: 3 },
+  { id: 'astral-bond', type: 'other', rankNeeded: 3 },
+  { id: 'stunna-fishing-spear', type: 'other', rankNeeded: 3 },
+  { id: 'mirewinder-trophy-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'longwinder-trophy-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'horrasque-echo-lure', type: 'other', rankNeeded: 4 },
+  { id: 'stover-echo-lure', type: 'other', rankNeeded: 4 },
+  { id: 'charamote-trophy-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'tromyzon-trophy-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'boot-trophy-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'kubrodon-echo-lure', type: 'other', rankNeeded: 5 },
+  { id: 'synathid-trophy-blueprint', type: 'other', rankNeeded: 5 },
+  { id: 'oxylus-blueprint', type: 'other', rankNeeded: 5 },
+  { id: 'sapcaddy-glyph', type: 'other', rankNeeded: 5 },
+  { id: 'delicate-pobber-glyph', type: 'other', rankNeeded: 5 },
+
+  // smokefinger
+  { id: 'sunpoint-plasma-drill', type: 'other', rankNeeded: 0 },
+  { id: 'smooth-phasmin-x10-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'travocyte-alloy-x20-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'heart-noctrul-x10-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'axidrol-alloy-x20-blueprint', type: 'other', rankNeeded: 0 },
+  { id: 'goblite-tears-x10-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'venerdo-alloy-x20-blueprint', type: 'other', rankNeeded: 1 },
+  { id: 'solaris-united-outworlder-sigil', type: 'other', rankNeeded: 1 },
+  { id: 'star-amarast-x6-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'hespazym-alloy-x20-blueprint', type: 'other', rankNeeded: 2 },
+  { id: 'solaris-united-rapscallion-sigil', type: 'other', rankNeeded: 2 },
+  { id: 'radiant-zodian-x3-blueprint', type: 'other', rankNeeded: 3 },
+  { id: 'solaris-united-doer-sigil', type: 'other', rankNeeded: 3 },
+  { id: 'marquise-thyst-x3-blueprint', type: 'other', rankNeeded: 4 },
+  { id: 'solaris-united-cove-sigil', type: 'other', rankNeeded: 4 },
+  { id: 'tepa-decoration', type: 'other', rankNeeded: 4 },
+  { id: 'thermal-sludge-cannister-decoration', type: 'other', rankNeeded: 4 },
+  { id: 'orb-vallis-scene', type: 'other', rankNeeded: 5 },
+  { id: 'fortuna-scene', type: 'other', rankNeeded: 5 },
+  { id: 'sunpoint-plasma-drill-range-widget', type: 'other', rankNeeded: 5 },
+  { id: 'sunpoint-plasma-drill-silencer-widget', type: 'other', rankNeeded: 5 },
+  { id: 'goblite-glyph', type: 'other', rankNeeded: 5 },
+  { id: 'solaris-united-old-mate-sigil', type: 'other', rankNeeded: 5 },
+];
+
+export const ventkidItems: Item[] = [
+  { id: 'glinty', type: 'other' }, // rank 1
+  { id: 'whozit', type: 'other' }, // rank 2
+  { id: 'proper-felon', type: 'other' }, // rank 3
+  { id: 'primo', type: 'other' }, // rank 4
+  { id: 'logical', type: 'other' }, // rank 5
+];
+
+export const voxSolarisItems: Item[] = [
+  { id: 'operative', type: 'other' }, // rank 1
+  { id: 'agent', type: 'other' }, // rank 2
+  { id: 'hand', type: 'other' }, // rank 3
+  { id: 'instrument', type: 'other' }, // rank 4
+  { id: 'shadow', type: 'other' }, // rank 5
+];
