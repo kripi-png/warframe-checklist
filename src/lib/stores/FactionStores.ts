@@ -4,6 +4,7 @@ import { ostronPage } from '#lib/data/factions/ostron.ts';
 import { solarisUnitedPage } from '#lib/data/factions/solaris_united.ts';
 import { theQuillsPage } from '#lib/data/factions/the_quills.ts';
 import { ventkidsPage } from '#lib/data/factions/ventkids.ts';
+import { voxSolarisPage } from '#lib/data/factions/vox_solaris.ts';
 import {
   factionTau1Items,
   factionTau2Items,
@@ -11,6 +12,7 @@ import {
   solarisUnitedItems,
   theQuillsItems,
   ventkidItems,
+  voxSolarisItems,
 } from '#lib/data/items.ts';
 import { createWarframeStore, type WarframeStore } from './createWarframeStore';
 
@@ -88,9 +90,25 @@ export const ventkidsStore = createWarframeStore(
   [{ resourceId: 'standing', quantity: 0 }],
 );
 
+export const voxSolarisStore = createWarframeStore(
+  'vox-solaris',
+  voxSolarisPage,
+  voxSolarisItems,
+  [{ resourceId: 'standing', quantity: 0 }],
+  [
+    { resourceId: 'vega-toroid', quantity: 0, standing: 100 },
+    { resourceId: 'calda-toroid', quantity: 0, standing: 200 },
+    { resourceId: 'sola-toroid', quantity: 0, standing: 300 },
+    { resourceId: 'narmer-isoplast', quantity: 0, standing: 400 },
+    { resourceId: 'crisma-toroid', quantity: 0, standing: 500 },
+    { resourceId: 'lazulite-toroid', quantity: 0, standing: 500 },
+  ],
+);
+
 export const FactionStores: Record<string, WarframeStore> = {
   'solaris-united': solarisUnitedStore,
   ventkids: ventkidsStore,
+  'vox-solaris': voxSolarisStore,
   ostron: ostronStore,
   'the-quills': theQuillsStore,
   'fornax-alliance': fornaxAllianceStore,
